@@ -317,6 +317,48 @@ table.spec{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem}
 .mb-call{background:linear-gradient(135deg,#D8B46B,#B8923A);color:#17130a}
 .mb-sms{border:1px solid rgba(255,255,255,.32);color:#fff}
 
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.g-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.02));box-shadow:0 26px 54px -34px rgba(0,0,0,.8);transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease}
+.g-card:hover,.g-card:focus-visible{transform:translateY(-5px);border-color:rgba(212,175,99,.5);box-shadow:0 34px 64px -30px rgba(0,0,0,.85)}
+.g-thumb{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#050912}
+.g-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.g-card:hover .g-thumb img{transform:scale(1.045)}
+.g-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, transparent 62%, rgba(7,12,23,.5) 100%);pointer-events:none}
+.g-zoom{position:absolute;right:12px;top:12px;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(9,14,27,.72);border:1px solid rgba(212,175,99,.42);color:var(--gold-3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s ease, color .2s ease, transform .2s ease}
+.g-zoom .ic{font-size:17px}
+.g-card:hover .g-zoom{background:linear-gradient(135deg,#D8B46B,#B8923A);color:#17130a;transform:scale(1.06)}
+.g-body{display:flex;flex-direction:column;gap:4px;padding:17px 19px 19px}
+.g-num{color:var(--gold-2);font-size:11.5px;font-weight:800;letter-spacing:.18em}
+.g-title{color:#fff;font-size:1.02rem;font-weight:700;letter-spacing:-.015em;line-height:1.4}
+.g-desc{color:rgba(255,255,255,.64);font-size:.86rem;line-height:1.6}
+.g-hint{display:flex;justify-content:center;align-items:center;gap:8px;margin:26px 0 0;color:rgba(255,255,255,.5);font-size:13px}
+.g-hint .ic{font-size:15px;color:var(--gold-2)}
+
+/* lightbox */
+body.lb-open{overflow:hidden}
+.lightbox{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:22px}
+.lightbox[hidden]{display:none}
+.lb-backdrop{position:absolute;inset:0;background:rgba(4,8,16,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .25s ease}
+.lightbox.show .lb-backdrop{opacity:1}
+.lb-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:min(980px,100%);max-height:100%;overflow:hidden;border-radius:20px;border:1px solid rgba(212,175,99,.3);background:linear-gradient(165deg,#131E38 0%,#0A1120 100%);box-shadow:0 46px 110px -34px rgba(0,0,0,.95);opacity:0;transform:translateY(10px) scale(.985);transition:opacity .25s ease, transform .25s ease}
+.lightbox.show .lb-dialog{opacity:1;transform:none}
+.lb-stage{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;background:#04070E}
+.lb-stage img{display:block;width:auto;height:auto;max-width:100%;max-height:min(72vh,760px);object-fit:contain}
+.lb-cap{flex:none;padding:16px 70px 20px;text-align:center;border-top:1px solid rgba(255,255,255,.07)}
+.lb-count{display:block;margin-bottom:5px;color:var(--gold-2);font-size:11.5px;font-weight:700;letter-spacing:.2em}
+.lb-title{display:block;color:#fff;font-size:1.1rem;font-weight:700;letter-spacing:-.015em;line-height:1.4}
+.lb-desc{display:block;margin-top:4px;color:rgba(255,255,255,.66);font-size:.9rem;line-height:1.6}
+.lb-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(9,14,27,.74);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease}
+.lb-btn:hover{background:linear-gradient(135deg,#D8B46B,#B8923A);border-color:transparent;color:#17130a}
+.lb-btn .ic{font-size:20px}
+.lb-close{position:absolute;right:12px;top:12px;z-index:3}
+.lb-nav{position:absolute;top:50%;z-index:2;transform:translateY(-50%)}
+.lb-nav:hover{transform:translateY(-50%)}
+.lb-prev{left:14px}
+.lb-next{right:14px}
+.lb-prev .ic{transform:rotate(180deg)}
+
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .nav{gap:22px}
@@ -333,6 +375,7 @@ table.spec{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem}
   .strength-grid{grid-template-columns:1fr;max-width:620px;margin-inline:auto}
   .steps{grid-template-columns:repeat(2,1fr)}
   .guide-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:18px}
   .area{grid-template-columns:1fr;gap:20px}
   .footer-top{grid-template-columns:1fr;gap:32px}
   .footer-brand > img{height:92px}
@@ -360,6 +403,16 @@ table.spec{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem}
   .stat-2{bottom:54px;right:-2px}
   .stat-3{display:none}
   .steps{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr;gap:16px}
+  .lightbox{padding:12px}
+  .lb-cap{padding:13px 18px 16px}
+  .lb-title{font-size:1rem}
+  .lb-desc{font-size:.84rem}
+  .lb-btn{width:40px;height:40px}
+  .lb-btn .ic{font-size:18px}
+  .lb-close{right:8px;top:8px}
+  .lb-prev{left:8px}
+  .lb-next{right:8px}
   .steps,.area{padding:0}
   .area{padding:24px 22px}
   .area-cols{grid-template-columns:1fr;gap:18px}
@@ -411,6 +464,7 @@ table.spec{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem}
   <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8.2h6M9 12.2h6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 20.5 20.5M11 8.5v5M8.5 11h5"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8.2" cy="8.2" r="2.6"/><path d="M3.4 19.4c0-3 2.1-5 4.8-5s4.8 2 4.8 5"/><circle cx="16.5" cy="9.7" r="2.1"/><path d="M14.2 19.4c0-2.4 1.4-3.9 3.3-3.9 1.6 0 2.9 1.1 3.3 2.8"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.4 9.6 12 5.2l9.6 4.4L12 14z"/><path d="M6.6 11.8V16c0 1.4 2.4 2.5 5.4 2.5s5.4-1.1 5.4-2.5v-4.2"/><path d="M21.6 9.6v5.2"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10 5.3 5h13.4L20 10a2.67 2.67 0 0 1-5.33 0 2.67 2.67 0 0 1-5.34 0A2.67 2.67 0 0 1 4 10z"/><path d="M5.5 12.3v7.2h13v-7.2"/><path d="M10 19.5v-4.2h4v4.2"/></symbol>
@@ -433,6 +487,7 @@ table.spec{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem}
       <a href="#lineup">열차단 필름</a>
       <a href="#safety">안전필름</a>
       <a href="#specs">성능 비교</a>
+      <a href="#gallery">시공 사례</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">상담</a>
     </nav>
@@ -449,6 +504,7 @@ table.spec{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem}
     <a href="#lineup">열차단 필름 <svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
     <a href="#safety">안전필름 <svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
     <a href="#specs">성능 비교 <svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+    <a href="#gallery">시공 사례 <svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
     <a href="#faq">FAQ <svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
     <a href="#contact">상담 문의 <svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
   </nav>
@@ -810,6 +866,87 @@ table.spec{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem}
   </div>
 </section>
 
+<!-- ================= GALLERY ================= -->
+<section class="section section-dark" id="gallery">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Real Projects</span>
+      <h2 class="section-title">실제 시공 사례</h2>
+      <p class="section-desc">아크로 스페이스가 직접 시공한 현장 사진입니다. 궁금한 사진을 누르면 크게 볼 수 있습니다.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <a class="g-card reveal" href="gallery/work-01.webp" aria-label="거실 통창 완성 (주간 시야) 사진 크게 보기">
+        <span class="g-thumb">
+          <img src="gallery/work-01.webp" alt="거실 통창에 열차단 필름 시공 후 맑게 트인 주간 바깥 시야" width="1280" height="960" loading="lazy" decoding="async">
+          <span class="g-zoom" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-zoom"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-num">01</span>
+          <strong class="g-title">거실 통창 완성 (주간 시야)</strong>
+          <span class="g-desc">시공 후에도 답답함 없이 맑고 선명한 바깥 시야</span>
+        </span>
+      </a>
+      <a class="g-card reveal d1" href="gallery/work-02.webp" aria-label="대형 통창 완성 (블랙프레임) 사진 크게 보기">
+        <span class="g-thumb">
+          <img src="gallery/work-02.webp" alt="블랙프레임 대형 통창에 필름을 들뜸이나 왜곡 없이 깔끔하게 마감한 완성 모습" width="1280" height="960" loading="lazy" decoding="async">
+          <span class="g-zoom" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-zoom"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-num">02</span>
+          <strong class="g-title">대형 통창 완성 (블랙프레임)</strong>
+          <span class="g-desc">들뜸이나 왜곡 없이 깔끔하게 마감된 대형 통창</span>
+        </span>
+      </a>
+      <a class="g-card reveal d2" href="gallery/work-03.webp" aria-label="창짝 탈거 정밀 시공 (고층) 사진 크게 보기">
+        <span class="g-thumb">
+          <img src="gallery/work-03.webp" alt="고층 창짝을 탈거해 보양한 뒤 프레임 가장자리까지 정밀 시공하는 현장" width="1280" height="960" loading="lazy" decoding="async">
+          <span class="g-zoom" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-zoom"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-num">03</span>
+          <strong class="g-title">창짝 탈거 정밀 시공 (고층)</strong>
+          <span class="g-desc">보양 후 창짝을 분리해 프레임 가장자리까지 정밀 시공</span>
+        </span>
+      </a>
+      <a class="g-card reveal" href="gallery/work-04.webp" aria-label="유리 출입문 시공 (아크로 스페이스) 사진 크게 보기">
+        <span class="g-thumb">
+          <img src="gallery/work-04.webp" alt="아크로 스페이스 유니폼을 입은 시공자가 유리 출입문에 필름을 시공하는 모습" width="960" height="1280" loading="lazy" decoding="async" style="object-position:center 25%">
+          <span class="g-zoom" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-zoom"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-num">04</span>
+          <strong class="g-title">유리 출입문 시공 (아크로 스페이스)</strong>
+          <span class="g-desc">전용 시공 장비로 깔끔하게 진행하는 현장 작업</span>
+        </span>
+      </a>
+      <a class="g-card reveal d1" href="gallery/work-05.webp" aria-label="NEXFIL 정품 필름 현장 세팅 사진 크게 보기">
+        <span class="g-thumb">
+          <img src="gallery/work-05.webp" alt="현장에 세팅된 NEXFIL 정품 필름 박스와 전용 재단대" width="1280" height="960" loading="lazy" decoding="async">
+          <span class="g-zoom" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-zoom"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-num">05</span>
+          <strong class="g-title">NEXFIL 정품 필름 현장 세팅</strong>
+          <span class="g-desc">고효율기자재 인증 넥스필 정품 박스와 전용 재단대</span>
+        </span>
+      </a>
+      <a class="g-card reveal d2" href="gallery/work-06.webp" aria-label="KCC 로이유리(Low-E) 사전 확인 사진 크게 보기">
+        <span class="g-thumb">
+          <img src="gallery/work-06.webp" alt="KCC 로이유리(Low-E) 등급 표시가 새겨진 유리를 사전 확인하는 모습" width="960" height="1280" loading="lazy" decoding="async" style="object-position:center 25%">
+          <span class="g-zoom" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-zoom"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-num">06</span>
+          <strong class="g-title">KCC 로이유리(Low-E) 사전 확인</strong>
+          <span class="g-desc">유리 종류와 등급을 먼저 확인한 뒤 안전하게 시공</span>
+        </span>
+      </a>
+    </div>
+    <p class="g-hint"><svg class="ic" viewBox="0 0 24 24"><use href="#i-zoom"/></svg>사진을 누르면 크게 볼 수 있습니다 · 좌우 화살표로 다음 사진</p>
+  </div>
+</section>
+
 <!-- ================= PROCESS ================= -->
 <section class="section section-white" id="process">
   <div class="wrap">
@@ -1044,6 +1181,117 @@ table.spec{width:100%;min-width:680px;border-collapse:collapse;font-size:.95rem}
       }
     });
   });
+})();
+</script>
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시공 사진 크게 보기" hidden>
+  <div class="lb-backdrop" data-lb-close></div>
+  <div class="lb-dialog" role="document">
+    <button class="lb-btn lb-close" type="button" aria-label="닫기" data-lb-close>
+      <svg class="ic" viewBox="0 0 24 24"><use href="#i-close"/></svg>
+    </button>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="">
+      <button class="lb-btn lb-nav lb-prev" type="button" aria-label="이전 사진">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+      </button>
+      <button class="lb-btn lb-nav lb-next" type="button" aria-label="다음 사진">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+    <div class="lb-cap">
+      <span class="lb-count" id="lbCount">01 / 06</span>
+      <strong class="lb-title" id="lbTitle"></strong>
+      <span class="lb-desc" id="lbDesc"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var lb = document.getElementById('lightbox');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.g-card'));
+  if(!lb || !cards.length) return;
+  var img = document.getElementById('lbImg');
+  var stage = lb.querySelector('.lb-stage');
+  var titleEl = document.getElementById('lbTitle');
+  var descEl = document.getElementById('lbDesc');
+  var countEl = document.getElementById('lbCount');
+  var closeBtn = lb.querySelector('.lb-close');
+  var prevBtn = lb.querySelector('.lb-prev');
+  var nextBtn = lb.querySelector('.lb-next');
+  var items = cards.map(function(c){
+    var im = c.querySelector('img');
+    var t = c.querySelector('.g-title');
+    var d = c.querySelector('.g-desc');
+    return { src: c.getAttribute('href'), alt: im ? im.getAttribute('alt') : '', title: t ? t.textContent : '', desc: d ? d.textContent : '' };
+  });
+  var current = 0;
+  var lastFocus = null;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function render(i){
+    current = (i + items.length) % items.length;
+    var it = items[current];
+    img.src = it.src;
+    img.alt = it.alt;
+    titleEl.textContent = it.title;
+    descEl.textContent = it.desc;
+    countEl.textContent = pad(current + 1) + ' / ' + pad(items.length);
+    lb.setAttribute('aria-label', it.title + ' 크게 보기');
+  }
+  function open(i){
+    lastFocus = document.activeElement;
+    render(i);
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    if(window.requestAnimationFrame){ requestAnimationFrame(function(){ lb.classList.add('show'); }); } else { lb.classList.add('show'); }
+    closeBtn.focus();
+  }
+  function close(){
+    lb.classList.remove('show');
+    lb.hidden = true;
+    document.body.classList.remove('lb-open');
+    img.removeAttribute('src');
+    if(lastFocus && lastFocus.focus){ lastFocus.focus(); }
+  }
+  function step(d){ render(current + d); }
+
+  cards.forEach(function(c, i){
+    c.addEventListener('click', function(e){
+      if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      open(i);
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  prevBtn.addEventListener('click', function(){ step(-1); });
+  nextBtn.addEventListener('click', function(){ step(1); });
+  lb.addEventListener('click', function(e){
+    if(e.target === lb || e.target.hasAttribute('data-lb-close')){ close(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key === 'Escape' || e.key === 'Esc'){ close(); }
+    else if(e.key === 'ArrowLeft'){ step(-1); }
+    else if(e.key === 'ArrowRight'){ step(1); }
+    else if(e.key === 'Tab'){
+      var f = [closeBtn, prevBtn, nextBtn];
+      var idx = f.indexOf(document.activeElement);
+      e.preventDefault();
+      var n = idx < 0 ? 0 : (idx + (e.shiftKey ? -1 : 1) + f.length) % f.length;
+      f[n].focus();
+    }
+  });
+  var startX = null;
+  stage.addEventListener('touchstart', function(e){ if(e.touches.length === 1){ startX = e.touches[0].clientX; } }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if(startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if(Math.abs(dx) > 40){ step(dx < 0 ? 1 : -1); }
+  }, {passive:true});
+  items.forEach(function(it){ var p = new Image(); p.src = it.src; });
 })();
 </script>
 </body>
