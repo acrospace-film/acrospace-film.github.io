@@ -143,6 +143,23 @@ small{display:block}
 .spd.on{background:linear-gradient(180deg,#22c55e,#15803d);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35), 0 0 0 2px rgba(255,255,255,.6), 0 2px 5px rgba(60,40,0,.5)}
 .spd.on i{color:#e3fce9}
 .spd:active{transform:translateY(1px)}
+/* v1.2: 안전장치(AML/과부하·반경 리미터 바이패스) 토글 — 기본 ON, OFF는 게임 전용 */
+.rm-safety{flex:0 0 100%;display:flex;width:100%;margin:0 0 1px}
+.safety{position:relative;flex:1 1 100%;width:100%;height:44px;padding:0 10px;border-radius:12px;display:flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#2b3037 0%,#181b20 55%,#0e1013 100%);color:#e8eef4;border:2px solid #16a34a;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.16), 0 2px 4px rgba(60,40,0,.45);touch-action:manipulation;
+  transition:background .12s, border-color .12s, transform .08s}
+.safety:active{transform:translateY(1px)}
+.safety .sled{flex:none;width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e, inset 0 1px 1px rgba(0,0,0,.35)}
+.safety b{flex:none;font-size:13px;font-weight:900;letter-spacing:-.02em;color:#c9f7d6;white-space:nowrap}
+.safety small{flex:1 1 auto;min-width:0;font-size:9.5px;font-weight:700;color:#9fb2c4;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.safety.off{border:3px solid transparent;
+  background:linear-gradient(180deg,#2b1717 0%,#1a0d0d 60%,#120808 100%) padding-box, repeating-linear-gradient(45deg,#F5C428 0 6px,#141414 6px 12px) border-box;
+  box-shadow:0 0 0 1px rgba(245,196,40,.55), 0 2px 5px rgba(60,40,0,.5)}
+.safety.off .sled{background:#ff3b30;box-shadow:0 0 10px #ff3b30, inset 0 1px 1px rgba(0,0,0,.35);animation:sledBlink .55s steps(1,end) infinite}
+.safety.off b{color:#ffd84a}
+.safety.off small{color:#ffb3ab}
+@keyframes sledBlink{0%,49%{opacity:1}50%,100%{opacity:.12}}
 .rm-side{flex:none;width:104px;display:flex;justify-content:center}
 .ring{position:relative;width:104px;height:104px;border-radius:50%;background:#131518;touch-action:none;
   box-shadow:inset 0 7px 14px rgba(0,0,0,.9), 0 2px 0 rgba(255,255,255,.3), 0 -2px 6px rgba(0,0,0,.5)}
@@ -314,6 +331,14 @@ small{display:block}
   .rm-mid{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--safeB) + 8px);width:160px;max-width:160px;padding:6px 6px 5px;gap:4px;
     background:linear-gradient(180deg,#F9D14A,#E6B214);border-radius:20px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.5)}
   .rm-speed{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--safeB) + 171px);width:196px;margin:0;z-index:2}
+  /* v1.2: 가로 모드 '속도' 라벨 — 아스팔트 위에서도 선명한 반투명 다크 칩 */
+  .rm-speed .spd-l{background:rgba(14,18,24,.8);color:#fff;height:30px;padding:0 7px;border-radius:9px;display:inline-flex;align-items:center;border:1px solid rgba(245,196,40,.6);box-shadow:0 2px 5px rgba(0,0,0,.35);text-shadow:none}
+  /* v1.2: 안전장치 토글 — 중앙 조종기 왼쪽(작업 버튼과 좌우 대칭 자리) */
+  .rm-safety{position:absolute;left:calc(50% - 222px);bottom:calc(var(--safeB) + 12px);width:132px;margin:0;z-index:2}
+  .safety{height:56px;flex-direction:column;justify-content:center;gap:0;padding:0 6px;border-radius:16px}
+  .safety .sled{position:absolute;left:9px;top:9px}
+  .safety b{font-size:12.5px}
+  .safety small{display:none}
   .tog{height:44px}
   .estop{height:50px;width:54px}
   .estop .cap{font-size:16px;line-height:16px;margin-top:0}
@@ -325,6 +350,8 @@ small{display:block}
   .ring{width:100px;height:100px}
   .rm-mid{width:146px}
   .rm-foot{left:auto;right:134px;width:110px}
+  .rm-safety{left:134px;bottom:calc(var(--safeB) + 10px);width:110px}
+  .safety{height:52px}
 }
 @media (orientation:landscape) and (min-height:561px){
   #scrTitle h1{font-size:56px}
@@ -339,6 +366,10 @@ small{display:block}
   #banner.with-radar{right:204px}
   #freeBox{top:calc(var(--safeT) + 122px);max-width:300px}
   .rm-speed{bottom:calc(var(--safeB) + 175px);width:260px}
+  .rm-safety{left:calc(50% - 264px);bottom:calc(var(--safeB) + 14px);width:160px}
+  .safety{height:60px}
+  .safety b{font-size:13.5px}
+  .safety small{display:block;font-size:7.5px;letter-spacing:-.06em;text-align:center;line-height:1.15}
   .rm-side{width:148px;height:148px}
   .ring{width:126px;height:126px}
   .rm-mid{width:182px;max-width:182px}
@@ -405,6 +436,11 @@ small{display:block}
 
   <div id="remote" class="hide">
     <div class="rm-body">
+      <div class="rm-safety">
+        <button id="btnSafety" class="safety on" aria-pressed="true" aria-label="안전장치" title="안전장치 ON — 반경·전복·인터록 보호 [B]">
+          <span class="sled"></span><b id="safetyTxt">안전장치 ON</b><small id="safetySub">반경·전복·인터록 보호</small>
+        </button>
+      </div>
       <div class="rm-speed" role="group" aria-label="속도 3단계">
         <span class="spd-l">속도</span>
         <button class="spd" data-spd="0" aria-pressed="false"><b>저속</b><i>0.45×</i></button>
@@ -571,10 +607,11 @@ if (typeof THREE === 'undefined'){
    - 전 좌표 단위: m, 월드 원점 = 턴테이블 피벗 지면 투영점, +X = 차량 전방(캐빈)
    - Three.js yaw 규칙: rotation.y = θ → 로컬 +X 가 (cosθ, 0, -sinθ) 방향
    ===================================================================== */
-const DATA = /*__DATA__*/ {"pivotY":2.05,"basketLift":0.9,"boomMin":4.76,"boomMax":32.5,"angleMin":0,"angleMax":80,"reach":{"front":{"100":14.5,"200":12.5,"300":11.5,"400":10.5},"side":{"100":25.5,"200":23.0,"300":21.0,"400":19.0},"rear":{"100":25.5,"200":25.0,"300":23.0,"400":19.0}},"arc":[[4.0,32.0],[18.0,25.5],[22.0,21.0],[24.5,17.0],[25.5,14.5]],"winds":{"none":{"label":"무풍","base":0.0,"amp":0.0,"period":7},"light":{"label":"미풍","base":0.05,"amp":0.1,"period":6},"strong":{"label":"강풍","base":0.11,"amp":0.18,"period":5},"gust":{"label":"돌풍","base":0.16,"amp":0.34,"period":4}},"missions":[{"id":1,"key":"m1","title":"상가 간판 점검","sub":"튜토리얼 · 후방 100kg","tag":"튜토리얼","pay":250000,"par":75,"load":100,"wind":"none","desc":"SKY320S 첫 시동! X-TYPE 아웃트리거를 펼치고, 턴테이블을 후방(180°)으로 돌려 상가 2층 간판 앞에 바스켓을 댄 뒤 점검하세요.","tips":["조종기 가운데 아웃트리거 토글을 누르면 4발이 나무 깔판 위로 내려옵니다","오른쪽 스틱 ←→ = 붐(턴테이블) 좌우 선회, ↑↓ = 붐 상승·하강","왼쪽 스틱 → = 붐 인출, ← = 인입 / ↑↓ = 바가지 좌·우 회전"],"start":{"theta":0,"alpha":32,"len":4.76},"targets":[{"label":"2층 간판","x":-11.2,"y":7.2,"z":0,"tolR":1.3,"tolH":0.9,"tolA":9,"marker":{"x":-12.06,"y":7.2,"z":0,"rotY":-90,"w":5.6,"h":1.05}}],"buildings":[{"x0":-24,"x1":-12.4,"z0":-9.5,"z1":9.5,"h":11.5,"style":"shop","label":"대성 상가","accent":"#d9483b"},{"x0":17,"x1":27,"z0":-8,"z1":8,"h":12.5,"style":"mix","label":"한빛 빌딩","accent":"#2d6cdf"},{"x0":-8,"x1":8,"z0":18,"z1":26,"h":9.5,"style":"cafe","label":"카페 온도","accent":"#2f7d62"},{"x0":-20,"x1":30,"z0":-38,"z1":-28,"h":15,"style":"mix","label":"나래 아파트","accent":"#56708f"},{"x0":-32,"x1":-26,"z0":12,"z1":24,"h":8.5,"style":"brick","label":"동네 창고","accent":"#8a5a3b"}],"boards":[{"x":-12.2,"y":7.2,"z":0,"rotY":-90,"w":5.8,"h":1.1,"text":"2F  미용실 · 1F 철물·공구","bg":"#1d4f9c","fg":"#ffffff"},{"x":-12.2,"y":4.6,"z":-5.2,"rotY":-90,"w":2.6,"h":0.7,"text":"대성상가","bg":"#ffffff","fg":"#1d4f9c"}],"hedges":[],"wires":[],"poles":[{"x":-9.6,"z":-11.5,"h":7.8,"lamp":true},{"x":-4.0,"z":-12.4,"h":8.2,"lamp":true}],"trees":[{"x":-9.4,"z":-6.6,"h":4.8},{"x":-9.4,"z":6.6,"h":5.0},{"x":15.0,"z":-12.0,"h":5.2},{"x":-26.5,"z":-12.5,"h":5.5}],"roads":[{"x0":-45,"x1":45,"z0":-23,"z1":-14,"dir":"x"}],"sidewalks":[{"x0":-12.4,"x1":-10.9,"z0":-9.5,"z1":9.5},{"x0":-45,"x1":45,"z0":-14,"z1":-12.6},{"x0":15.8,"x1":17.0,"z0":-8,"z1":8}],"cones":[{"x":-5.6,"z":2.4},{"x":-5.6,"z":-2.4},{"x":-9.8,"z":3.2}]},{"id":2,"key":"m2","title":"카페 외벽 페인트","sub":"측방 저각 옆작업 · 100kg","tag":"측방 90°","pay":500000,"par":90,"load":100,"wind":"none","desc":"오늘 용인 현장 그대로! 차량 옆면(측방 90°)으로 턴테이블을 돌려, 조경 너머로 붐을 최대한 낮게 뻗어 카페 외벽을 칠하세요.","tips":["오른쪽 스틱 → 를 오래 밀어 붐을 +Z(측방 90°)으로 선회","왼쪽 스틱 → 로 붐을 길게 인출하고, 오른쪽 스틱 ↓ 로 각도를 조금씩 낮춥니다","붐이 조경 위를 살짝 스칠 듯 지나가야 합니다 — 너무 낮으면 조경에 걸려요"],"start":{"theta":0,"alpha":32,"len":4.76},"targets":[{"label":"카페 외벽","x":0,"y":3.8,"z":19.5,"tolR":1.5,"tolH":0.95,"tolA":10,"marker":{"x":-0.25,"y":3.85,"z":20.72,"rotY":180,"w":3.0,"h":2.0}}],"paint":{"x0":-4.7,"x1":4.2,"y0":1.1,"y1":6.5,"z":20.76,"colorA":"#b7b0a0","colorB":"#e8a45c"},"buildings":[{"x0":-10,"x1":6,"z0":20.8,"z1":29,"h":9.2,"style":"cafe","label":"CAFE 봄","accent":"#2f7d62"},{"x0":-25,"x1":-14,"z0":-7,"z1":8,"h":10.5,"style":"shop","label":"늘봄 세탁소","accent":"#d9483b"},{"x0":17,"x1":27,"z0":-9,"z1":9,"h":13,"style":"mix","label":"그린 오피스","accent":"#2d6cdf"},{"x0":-31,"x1":-20,"z0":14,"z1":27,"h":8.5,"style":"brick","label":"동네 창고","accent":"#8a5a3b"},{"x0":-15,"x1":25,"z0":-38,"z1":-28,"h":12,"style":"mix","label":"한울 아파트","accent":"#56708f"}],"boards":[{"x":-2.0,"y":7.25,"z":20.42,"rotY":180,"w":7.4,"h":0.95,"text":"CAFE 봄 · 외벽 도장 공사","bg":"#2f7d62","fg":"#ffffff"},{"x":1.8,"y":0.75,"z":-0.5,"rotY":90,"w":1.6,"h":0.5,"text":"OPEN","bg":"#22313f","fg":"#ffe066","skip":true}],"hedges":[{"x0":-7.5,"x1":1.5,"z0":6.6,"z1":8.8,"h":1.65,"kind":"hedge"}],"pine":{"x":1.2,"z":7.7},"railing":[{"x0":-6.6,"x1":4.6,"z":5.9,"h":1.05}],"wires":[],"poles":[{"x":-9.2,"z":-12.2,"h":8.2,"lamp":true},{"x":12.5,"z":-13.0,"h":8.2,"lamp":true}],"trees":[{"x":-8.6,"z":4.2,"h":4.6},{"x":9.8,"z":5.4,"h":5.0},{"x":10.5,"z":-7.5,"h":5.2}],"roads":[{"x0":-45,"x1":45,"z0":-25,"z1":-16,"dir":"x"}],"sidewalks":[{"x0":-10,"x1":6,"z0":19.3,"z1":20.8},{"x0":-45,"x1":45,"z0":-16,"z1":-14.6}],"cones":[{"x":-6.0,"z":4.6},{"x":5.5,"z":19.0},{"x":5.9,"z":19.6}]},{"id":3,"key":"m3","title":"고층 유리 교체 · 전선 회피","sub":"후방 250kg · 미풍 · 고압전선","tag":"고층 22.5m","pay":800000,"par":130,"load":250,"wind":"light","desc":"그랜드 오피스텔 후면 3층 → 6층 유리를 차례로 교체합니다. 붐 위로 가로지르는 고압전선(18m)을 건드리면 즉시 감전 실패! 인출을 먼저, 상승은 나중에.","tips":["후방(180°)으로 선회한 뒤, 왼쪽 스틱 → 로 17.6m까지 먼저 인출","그 다음 오른쪽 스틱 ↑ 로 천천히 상승 — 붐을 56° 넘게 세우면 전선에 닿습니다","미풍이 분다: 붐이 길수록 바스켓이 살짝 흔들립니다"],"start":{"theta":0,"alpha":32,"len":4.76},"targets":[{"label":"3F 유리","x":-17.6,"y":11.5,"z":0,"tolR":1.3,"tolH":1.0,"tolA":9,"marker":{"x":-19.12,"y":11.5,"z":0,"rotY":90,"w":1.8,"h":2.1}},{"label":"6F 유리","x":-17.6,"y":22.5,"z":0,"tolR":1.2,"tolH":1.0,"tolA":8,"marker":{"x":-19.12,"y":22.5,"z":0,"rotY":90,"w":1.8,"h":2.1}}],"buildings":[{"x0":-30,"x1":-19.2,"z0":-11,"z1":11,"h":30,"style":"glass","label":"그랜드 오피스텔","accent":"#3f7fb5"},{"x0":21,"x1":32,"z0":-13,"z1":3,"h":16,"style":"mix","label":"시티 플라자","accent":"#2d6cdf"},{"x0":21,"x1":32,"z0":8,"z1":24,"h":11,"style":"shop","label":"24시 편의점","accent":"#e07b1a"},{"x0":-10,"x1":8,"z0":15,"z1":25,"h":12.5,"style":"shop","label":"늘푸른 마트","accent":"#2f7d62"},{"x0":-10,"x1":6,"z0":-25,"z1":-15,"h":13.5,"style":"mix","label":"북부 타워","accent":"#56708f"}],"boards":[{"x":-19.12,"y":27.2,"z":0,"rotY":90,"w":9.5,"h":1.5,"text":"그랜드 오피스텔","bg":"#16324f","fg":"#ffffff"}],"hedges":[],"wires":[{"a":[-10.2,19.9,-24],"b":[-10.2,19.9,24],"sag":0.55},{"a":[-10.2,19.35,-24],"b":[-10.2,19.35,24],"sag":0.55},{"a":[-10.2,18.8,-24],"b":[-10.2,18.8,24],"sag":0.6}],"poles":[{"x":-10.2,"z":-24,"h":20.8},{"x":-10.2,"z":-10.8,"h":20.8},{"x":-10.2,"z":10.8,"h":20.8},{"x":-10.2,"z":24,"h":20.8}],"trees":[{"x":8.5,"z":-9.5,"h":5.2},{"x":9.0,"z":9.5,"h":5.0},{"x":-16.0,"z":-13.5,"h":5.4}],"roads":[{"x0":11,"x1":19,"z0":-40,"z1":40,"dir":"z"}],"sidewalks":[{"x0":-19.2,"x1":-17.9,"z0":-11,"z1":11},{"x0":19,"x1":20.3,"z0":-40,"z1":40},{"x0":9.5,"x1":11,"z0":-40,"z1":40}],"cones":[{"x":-9.0,"z":-3.6},{"x":-9.0,"z":3.6},{"x":-15.2,"z":4.5}]},{"id":4,"key":"m4","title":"전방 → 측방 → 후방 360° 체험","sub":"100kg · 방향별 반경 한계 체험","tag":"시그니처","pay":1000000,"par":170,"load":100,"wind":"none","desc":"같은 100kg인데 방향마다 반경이 다릅니다. 캐빈 앞 전방(14.5m 한계) → 옆 측방(25.5m) → 뒤 후방(24m · 최대 25.5m의 94%)을 차례로 작업하며 SKY320S의 진짜 실력을 몸으로 느껴 보세요. 붐을 줄이지 않고 돌면 건물에 걸립니다!","tips":["전방 작업 후에는 왼쪽 스틱 ← 로 붐을 4.76m까지 줄인 다음 선회하세요","전방 한계 14.5m — 90% 이상 빨간 경보가 울려도 참고 버티면 됩니다","후방 24m는 최대 반경 25.5m의 94% — 아슬아슬한 진짜 최대 리치!"],"start":{"theta":0,"alpha":32,"len":4.76},"targets":[{"label":"전방 상가","x":13.0,"y":10.3,"z":0,"tolR":1.2,"tolH":0.7,"tolA":8,"marker":{"x":13.74,"y":9.2,"z":0,"rotY":-90,"w":3.0,"h":1.5}},{"label":"측방 상가","x":0,"y":9.0,"z":22.5,"tolR":1.3,"tolH":1.0,"tolA":9,"marker":{"x":0,"y":9.0,"z":23.3,"rotY":180,"w":3.4,"h":2.0}},{"label":"후방 타워","x":-24.0,"y":13.5,"z":0,"tolR":1.2,"tolH":1.0,"tolA":8,"marker":{"x":-25.98,"y":13.5,"z":0,"rotY":90,"w":3.6,"h":2.4}}],"buildings":[{"x0":13.9,"x1":22,"z0":-7,"z1":7,"h":10,"style":"shop","label":"앞 상가","accent":"#d9483b"},{"x0":-8,"x1":8,"z0":23.4,"z1":31,"h":13.5,"style":"cafe","label":"측면 상가","accent":"#2f7d62"},{"x0":-33,"x1":-26.1,"z0":-8,"z1":8,"h":18.5,"style":"glass","label":"뒤 타워","accent":"#3f7fb5"},{"x0":-7,"x1":7,"z0":-31,"z1":-23.5,"h":11.5,"style":"brick","label":"공원 관리동","accent":"#8a5a3b"},{"x0":16,"x1":26,"z0":12,"z1":22,"h":15,"style":"mix","label":"주차 타워","accent":"#56708f"},{"x0":-31,"x1":-20,"z0":12,"z1":22,"h":12,"style":"shop","label":"노을 상가","accent":"#e07b1a"}],"boards":[{"x":13.74,"y":7.8,"z":0,"rotY":-90,"w":4.4,"h":0.75,"text":"앞 상가 2F","bg":"#1d4f9c","fg":"#ffffff"},{"x":0,"y":11.6,"z":23.3,"rotY":180,"w":4.4,"h":0.8,"text":"측면 상가","bg":"#2f7d62","fg":"#ffffff"},{"x":-25.98,"y":16.4,"z":0,"rotY":90,"w":4.4,"h":0.85,"text":"뒤 타워","bg":"#16324f","fg":"#ffffff"}],"hedges":[],"wires":[],"poles":[{"x":9.5,"z":-8.6,"h":8.4,"lamp":true},{"x":-9.5,"z":8.6,"h":8.4,"lamp":true}],"trees":[{"x":-12.0,"z":-8.8,"h":5.2},{"x":0.5,"z":-8.8,"h":5.0},{"x":10.5,"z":-8.8,"h":5.3},{"x":-11.0,"z":10.6,"h":5.1}],"roads":[{"x0":-40,"x1":40,"z0":-20,"z1":-11,"dir":"x"}],"sidewalks":[{"x0":12.8,"x1":13.9,"z0":-7,"z1":7},{"x0":-8,"x1":8,"z0":22.4,"z1":23.4},{"x0":-26.1,"x1":-25.0,"z0":-8,"z1":8},{"x0":-40,"x1":40,"z0":-11,"z1":-9.8},{"x0":-7,"x1":7,"z0":-23.5,"z1":-22.3},{"x0":16,"x1":26,"z0":11,"z1":12},{"x0":-31,"x1":-20,"z0":11,"z1":12}],"cones":[{"x":11.5,"z":3.6},{"x":11.5,"z":-3.6},{"x":-23.6,"z":4.0},{"x":-23.6,"z":-4.0}]}],"free":{"id":0,"key":"free","title":"자유 작업장","sub":"하중·바람·시점 자유 체험","tag":"자유","pay":0,"par":0,"load":100,"wind":"none","desc":"SKY320S를 마음대로 돌려 보세요. 하중(100~400kg)과 바람(무풍~돌풍)을 바꿔 방향별 작업반경과 전복 위험 변화를 바로 확인할 수 있습니다. 화면을 드래그해 차를 360° 돌려 볼 수 있어요!","tips":["하중을 400kg으로 올리면 후방 반경이 25.5m → 19m로 줄어듭니다","돌풍을 켜면 붐 끝 바스켓이 흔들리고 전복 위험이 커집니다","📐 레이더 버튼으로 360° 평면 작업반경도를 항상 띄워 둘 수 있어요"],"start":{"theta":0,"alpha":32,"len":4.76},"targets":[],"buildings":[{"x0":16.5,"x1":26,"z0":-9,"z1":9,"h":12,"style":"mix","label":"아크로 빌딩","accent":"#2d6cdf"},{"x0":-36,"x1":-28.5,"z0":-9,"z1":9,"h":16,"style":"glass","label":"스카이 타워","accent":"#3f7fb5"},{"x0":-9,"x1":9,"z0":28,"z1":37,"h":13,"style":"cafe","label":"카페 하늘","accent":"#2f7d62"},{"x0":-9,"x1":9,"z0":-37,"z1":-28,"h":11,"style":"shop","label":"정비 공방","accent":"#e07b1a"}],"boards":[],"hedges":[],"wires":[{"a":[-27.8,15.6,-12],"b":[-27.8,15.6,12],"sag":0.5},{"a":[-27.8,15.1,-12],"b":[-27.8,15.1,12],"sag":0.5}],"poles":[{"x":-27.8,"z":-12,"h":16.2},{"x":-27.8,"z":12,"h":16.2},{"x":11.0,"z":-14.0,"h":8.4,"lamp":true},{"x":-13.0,"z":14.0,"h":8.4,"lamp":true}],"trees":[{"x":13.0,"z":-12.5,"h":5.2},{"x":-13.0,"z":-12.5,"h":5.0},{"x":-13.5,"z":12.5,"h":5.3}],"roads":[{"x0":-45,"x1":45,"z0":-22,"z1":-13,"dir":"x"}],"sidewalks":[{"x0":15.5,"x1":16.5,"z0":-9,"z1":9},{"x0":-9,"x1":9,"z0":27,"z1":28},{"x0":-28.5,"x1":-27.5,"z0":-9,"z1":9},{"x0":-9,"x1":9,"z0":-28,"z1":-27}],"cones":[{"x":11.8,"z":4.2},{"x":11.8,"z":-4.2},{"x":-12.2,"z":4.6},{"x":-12.2,"z":-4.6}]}};
+const DATA = /*__DATA__*/ {"pivotY":2.05,"basketLift":0.9,"boomMin":4.76,"boomMax":32.5,"angleMin":0,"angleMax":80,"reach":{"front":{"100":14.5,"200":12.5,"300":11.5,"400":10.5},"side":{"100":25.5,"200":23.0,"300":21.0,"400":19.0},"rear":{"100":25.5,"200":25.0,"300":23.0,"400":19.0}},"arc":[[4.0,32.0],[18.0,25.5],[22.0,21.0],[24.5,17.0],[25.5,14.5]],"winds":{"none":{"label":"무풍","base":0.0,"amp":0.0,"period":7},"light":{"label":"미풍","base":0.05,"amp":0.1,"period":6},"strong":{"label":"강풍","base":0.11,"amp":0.18,"period":5},"gust":{"label":"돌풍","base":0.16,"amp":0.34,"period":4}},"missions":[{"id":1,"key":"m1","title":"상가 간판 점검","sub":"튜토리얼 · 후방 100kg","tag":"튜토리얼","pay":250000,"par":75,"load":100,"wind":"none","desc":"SKY320S 첫 시동! 실제처럼 후방 180° 데크 위에 거치된 자세로 출발합니다. X-TYPE 아웃트리거를 펼치고, 붐을 뻗어 상가 2층 간판 앞에 바스켓을 댄 뒤 점검하세요.","tips":["조종기 가운데 아웃트리거 토글을 누르면 4발이 나무 깔판 위로 내려옵니다","오른쪽 스틱 ←→ = 붐(턴테이블) 좌우 선회, ↑↓ = 붐 상승·하강","왼쪽 스틱 → = 붐 인출, ← = 인입 / ↑↓ = 바가지 좌·우 회전"],"start":{"theta":180,"alpha":6,"len":4.76},"targets":[{"label":"2층 간판","x":-11.2,"y":7.2,"z":0,"tolR":1.3,"tolH":0.9,"tolA":9,"marker":{"x":-12.06,"y":7.2,"z":0,"rotY":-90,"w":5.6,"h":1.05}}],"buildings":[{"x0":-24,"x1":-12.4,"z0":-9.5,"z1":9.5,"h":11.5,"style":"shop","label":"대성 상가","accent":"#d9483b"},{"x0":17,"x1":27,"z0":-8,"z1":8,"h":12.5,"style":"mix","label":"한빛 빌딩","accent":"#2d6cdf"},{"x0":-8,"x1":8,"z0":18,"z1":26,"h":9.5,"style":"cafe","label":"카페 온도","accent":"#2f7d62"},{"x0":-20,"x1":30,"z0":-38,"z1":-28,"h":15,"style":"mix","label":"나래 아파트","accent":"#56708f"},{"x0":-32,"x1":-26,"z0":12,"z1":24,"h":8.5,"style":"brick","label":"동네 창고","accent":"#8a5a3b"}],"boards":[{"x":-12.2,"y":7.2,"z":0,"rotY":-90,"w":5.8,"h":1.1,"text":"2F  미용실 · 1F 철물·공구","bg":"#1d4f9c","fg":"#ffffff"},{"x":-12.2,"y":4.6,"z":-5.2,"rotY":-90,"w":2.6,"h":0.7,"text":"대성상가","bg":"#ffffff","fg":"#1d4f9c"}],"hedges":[],"wires":[],"poles":[{"x":-9.6,"z":-11.5,"h":7.8,"lamp":true},{"x":-4.0,"z":-12.4,"h":8.2,"lamp":true}],"trees":[{"x":-9.4,"z":-6.6,"h":4.8},{"x":-9.4,"z":6.6,"h":5.0},{"x":15.0,"z":-12.0,"h":5.2},{"x":-26.5,"z":-12.5,"h":5.5}],"roads":[{"x0":-45,"x1":45,"z0":-23,"z1":-14,"dir":"x"}],"sidewalks":[{"x0":-12.4,"x1":-10.9,"z0":-9.5,"z1":9.5},{"x0":-45,"x1":45,"z0":-14,"z1":-12.6},{"x0":15.8,"x1":17.0,"z0":-8,"z1":8}],"cones":[{"x":-5.6,"z":2.4},{"x":-5.6,"z":-2.4},{"x":-9.8,"z":3.2}]},{"id":2,"key":"m2","title":"카페 외벽 페인트","sub":"측방 저각 옆작업 · 100kg","tag":"측방 90°","pay":500000,"par":90,"load":100,"wind":"none","desc":"오늘 용인 현장 그대로! 차량 옆면(측방 90°)으로 턴테이블을 돌려, 조경 너머로 붐을 최대한 낮게 뻗어 카페 외벽을 칠하세요.","tips":["오른쪽 스틱 ← 를 90° 밀어 붐을 +Z(측방)으로 선회 (후방 180° 거치에서 출발)","왼쪽 스틱 → 로 붐을 길게 인출하고, 오른쪽 스틱 ↓ 로 각도를 조금씩 낮춥니다","붐이 조경 위를 살짝 스칠 듯 지나가야 합니다 — 너무 낮으면 조경에 걸려요"],"start":{"theta":180,"alpha":6,"len":4.76},"targets":[{"label":"카페 외벽","x":0,"y":3.8,"z":19.5,"tolR":1.5,"tolH":0.95,"tolA":10,"marker":{"x":-0.25,"y":3.85,"z":20.72,"rotY":180,"w":3.0,"h":2.0}}],"paint":{"x0":-4.7,"x1":4.2,"y0":1.1,"y1":6.5,"z":20.76,"colorA":"#b7b0a0","colorB":"#e8a45c"},"buildings":[{"x0":-10,"x1":6,"z0":20.8,"z1":29,"h":9.2,"style":"cafe","label":"CAFE 봄","accent":"#2f7d62"},{"x0":-25,"x1":-14,"z0":-7,"z1":8,"h":10.5,"style":"shop","label":"늘봄 세탁소","accent":"#d9483b"},{"x0":17,"x1":27,"z0":-9,"z1":9,"h":13,"style":"mix","label":"그린 오피스","accent":"#2d6cdf"},{"x0":-31,"x1":-20,"z0":14,"z1":27,"h":8.5,"style":"brick","label":"동네 창고","accent":"#8a5a3b"},{"x0":-15,"x1":25,"z0":-38,"z1":-28,"h":12,"style":"mix","label":"한울 아파트","accent":"#56708f"}],"boards":[{"x":-2.0,"y":7.25,"z":20.42,"rotY":180,"w":7.4,"h":0.95,"text":"CAFE 봄 · 외벽 도장 공사","bg":"#2f7d62","fg":"#ffffff"},{"x":1.8,"y":0.75,"z":-0.5,"rotY":90,"w":1.6,"h":0.5,"text":"OPEN","bg":"#22313f","fg":"#ffe066","skip":true}],"hedges":[{"x0":-7.5,"x1":1.5,"z0":6.6,"z1":8.8,"h":1.65,"kind":"hedge"}],"pine":{"x":1.2,"z":7.7},"railing":[{"x0":-6.6,"x1":4.6,"z":5.9,"h":1.05}],"wires":[],"poles":[{"x":-9.2,"z":-12.2,"h":8.2,"lamp":true},{"x":12.5,"z":-13.0,"h":8.2,"lamp":true}],"trees":[{"x":-8.6,"z":4.2,"h":4.6},{"x":9.8,"z":5.4,"h":5.0},{"x":10.5,"z":-7.5,"h":5.2}],"roads":[{"x0":-45,"x1":45,"z0":-25,"z1":-16,"dir":"x"}],"sidewalks":[{"x0":-10,"x1":6,"z0":19.3,"z1":20.8},{"x0":-45,"x1":45,"z0":-16,"z1":-14.6}],"cones":[{"x":-6.0,"z":4.6},{"x":5.5,"z":19.0},{"x":5.9,"z":19.6}]},{"id":3,"key":"m3","title":"고층 유리 교체 · 전선 회피","sub":"후방 250kg · 미풍 · 고압전선","tag":"고층 22.5m","pay":800000,"par":130,"load":250,"wind":"light","desc":"그랜드 오피스텔 후면 3층 → 6층 유리를 차례로 교체합니다. 붐 위로 가로지르는 고압전선(18m)을 건드리면 즉시 감전 실패! 인출을 먼저, 상승은 나중에.","tips":["후방 180° 거치에서 시작 — 왼쪽 스틱 → 로 17.6m까지 먼저 인출","그 다음 오른쪽 스틱 ↑ 로 천천히 상승 — 붐을 56° 넘게 세우면 전선에 닿습니다","미풍이 분다: 붐이 길수록 바스켓이 살짝 흔들립니다"],"start":{"theta":180,"alpha":6,"len":4.76},"targets":[{"label":"3F 유리","x":-17.6,"y":11.5,"z":0,"tolR":1.3,"tolH":1.0,"tolA":9,"marker":{"x":-19.12,"y":11.5,"z":0,"rotY":90,"w":1.8,"h":2.1}},{"label":"6F 유리","x":-17.6,"y":22.5,"z":0,"tolR":1.2,"tolH":1.0,"tolA":8,"marker":{"x":-19.12,"y":22.5,"z":0,"rotY":90,"w":1.8,"h":2.1}}],"buildings":[{"x0":-30,"x1":-19.2,"z0":-11,"z1":11,"h":30,"style":"glass","label":"그랜드 오피스텔","accent":"#3f7fb5"},{"x0":21,"x1":32,"z0":-13,"z1":3,"h":16,"style":"mix","label":"시티 플라자","accent":"#2d6cdf"},{"x0":21,"x1":32,"z0":8,"z1":24,"h":11,"style":"shop","label":"24시 편의점","accent":"#e07b1a"},{"x0":-10,"x1":8,"z0":15,"z1":25,"h":12.5,"style":"shop","label":"늘푸른 마트","accent":"#2f7d62"},{"x0":-10,"x1":6,"z0":-25,"z1":-15,"h":13.5,"style":"mix","label":"북부 타워","accent":"#56708f"}],"boards":[{"x":-19.12,"y":27.2,"z":0,"rotY":90,"w":9.5,"h":1.5,"text":"그랜드 오피스텔","bg":"#16324f","fg":"#ffffff"}],"hedges":[],"wires":[{"a":[-10.2,19.9,-24],"b":[-10.2,19.9,24],"sag":0.55},{"a":[-10.2,19.35,-24],"b":[-10.2,19.35,24],"sag":0.55},{"a":[-10.2,18.8,-24],"b":[-10.2,18.8,24],"sag":0.6}],"poles":[{"x":-10.2,"z":-24,"h":20.8},{"x":-10.2,"z":-10.8,"h":20.8},{"x":-10.2,"z":10.8,"h":20.8},{"x":-10.2,"z":24,"h":20.8}],"trees":[{"x":8.5,"z":-9.5,"h":5.2},{"x":9.0,"z":9.5,"h":5.0},{"x":-16.0,"z":-13.5,"h":5.4}],"roads":[{"x0":11,"x1":19,"z0":-40,"z1":40,"dir":"z"}],"sidewalks":[{"x0":-19.2,"x1":-17.9,"z0":-11,"z1":11},{"x0":19,"x1":20.3,"z0":-40,"z1":40},{"x0":9.5,"x1":11,"z0":-40,"z1":40}],"cones":[{"x":-9.0,"z":-3.6},{"x":-9.0,"z":3.6},{"x":-15.2,"z":4.5}]},{"id":4,"key":"m4","title":"전방 → 측방 → 후방 360° 체험","sub":"100kg · 방향별 반경 한계 체험","tag":"시그니처","pay":1000000,"par":170,"load":100,"wind":"none","desc":"같은 100kg인데 방향마다 반경이 다릅니다. 캐빈 앞 전방(14.5m 한계) → 옆 측방(25.5m) → 뒤 후방(24m · 최대 25.5m의 94%)을 차례로 작업하며 SKY320S의 진짜 실력을 몸으로 느껴 보세요. 붐을 줄이지 않고 돌면 건물에 걸립니다!","tips":["후방 180° 거치에서 출발 — 전방으로 넘어갈 때는 오른쪽 스틱 ↑ 로 붐을 올려 캐빈 지붕을 넘기세요","전방 작업 후에는 왼쪽 스틱 ← 로 붐을 4.76m까지 줄인 다음 선회하세요","전방 한계 14.5m — 90% 이상 빨간 경보가 울려도 참고 버티면 됩니다","후방 24m는 최대 반경 25.5m의 94% — 아슬아슬한 진짜 최대 리치!"],"start":{"theta":180,"alpha":6,"len":4.76},"targets":[{"label":"전방 상가","x":13.0,"y":10.3,"z":0,"tolR":1.2,"tolH":0.7,"tolA":8,"marker":{"x":13.74,"y":9.2,"z":0,"rotY":-90,"w":3.0,"h":1.5}},{"label":"측방 상가","x":0,"y":9.0,"z":22.5,"tolR":1.3,"tolH":1.0,"tolA":9,"marker":{"x":0,"y":9.0,"z":23.3,"rotY":180,"w":3.4,"h":2.0}},{"label":"후방 타워","x":-24.0,"y":13.5,"z":0,"tolR":1.2,"tolH":1.0,"tolA":8,"marker":{"x":-25.98,"y":13.5,"z":0,"rotY":90,"w":3.6,"h":2.4}}],"buildings":[{"x0":13.9,"x1":22,"z0":-7,"z1":7,"h":10,"style":"shop","label":"앞 상가","accent":"#d9483b"},{"x0":-8,"x1":8,"z0":23.4,"z1":31,"h":13.5,"style":"cafe","label":"측면 상가","accent":"#2f7d62"},{"x0":-33,"x1":-26.1,"z0":-8,"z1":8,"h":18.5,"style":"glass","label":"뒤 타워","accent":"#3f7fb5"},{"x0":-7,"x1":7,"z0":-31,"z1":-23.5,"h":11.5,"style":"brick","label":"공원 관리동","accent":"#8a5a3b"},{"x0":16,"x1":26,"z0":12,"z1":22,"h":15,"style":"mix","label":"주차 타워","accent":"#56708f"},{"x0":-31,"x1":-20,"z0":12,"z1":22,"h":12,"style":"shop","label":"노을 상가","accent":"#e07b1a"}],"boards":[{"x":13.74,"y":7.8,"z":0,"rotY":-90,"w":4.4,"h":0.75,"text":"앞 상가 2F","bg":"#1d4f9c","fg":"#ffffff"},{"x":0,"y":11.6,"z":23.3,"rotY":180,"w":4.4,"h":0.8,"text":"측면 상가","bg":"#2f7d62","fg":"#ffffff"},{"x":-25.98,"y":16.4,"z":0,"rotY":90,"w":4.4,"h":0.85,"text":"뒤 타워","bg":"#16324f","fg":"#ffffff"}],"hedges":[],"wires":[],"poles":[{"x":9.5,"z":-8.6,"h":8.4,"lamp":true},{"x":-9.5,"z":8.6,"h":8.4,"lamp":true}],"trees":[{"x":-12.0,"z":-8.8,"h":5.2},{"x":0.5,"z":-8.8,"h":5.0},{"x":10.5,"z":-8.8,"h":5.3},{"x":-11.0,"z":10.6,"h":5.1}],"roads":[{"x0":-40,"x1":40,"z0":-20,"z1":-11,"dir":"x"}],"sidewalks":[{"x0":12.8,"x1":13.9,"z0":-7,"z1":7},{"x0":-8,"x1":8,"z0":22.4,"z1":23.4},{"x0":-26.1,"x1":-25.0,"z0":-8,"z1":8},{"x0":-40,"x1":40,"z0":-11,"z1":-9.8},{"x0":-7,"x1":7,"z0":-23.5,"z1":-22.3},{"x0":16,"x1":26,"z0":11,"z1":12},{"x0":-31,"x1":-20,"z0":11,"z1":12}],"cones":[{"x":11.5,"z":3.6},{"x":11.5,"z":-3.6},{"x":-23.6,"z":4.0},{"x":-23.6,"z":-4.0}]}],"free":{"id":0,"key":"free","title":"자유 작업장","sub":"하중·바람·시점 자유 체험","tag":"자유","pay":0,"par":0,"load":100,"wind":"none","desc":"SKY320S를 마음대로 돌려 보세요. 하중(100~400kg)과 바람(무풍~돌풍)을 바꿔 방향별 작업반경과 전복 위험 변화를 바로 확인할 수 있습니다. 화면을 드래그해 차를 360° 돌려 볼 수 있어요!","tips":["하중을 400kg으로 올리면 후방 반경이 25.5m → 19m로 줄어듭니다","돌풍을 켜면 붐 끝 바스켓이 흔들리고 전복 위험이 커집니다","📐 레이더 버튼으로 360° 평면 작업반경도를 항상 띄워 둘 수 있어요"],"start":{"theta":180,"alpha":6,"len":4.76},"targets":[],"buildings":[{"x0":16.5,"x1":26,"z0":-9,"z1":9,"h":12,"style":"mix","label":"아크로 빌딩","accent":"#2d6cdf"},{"x0":-36,"x1":-28.5,"z0":-9,"z1":9,"h":16,"style":"glass","label":"스카이 타워","accent":"#3f7fb5"},{"x0":-9,"x1":9,"z0":28,"z1":37,"h":13,"style":"cafe","label":"카페 하늘","accent":"#2f7d62"},{"x0":-9,"x1":9,"z0":-37,"z1":-28,"h":11,"style":"shop","label":"정비 공방","accent":"#e07b1a"}],"boards":[],"hedges":[],"wires":[{"a":[-27.8,15.6,-12],"b":[-27.8,15.6,12],"sag":0.5},{"a":[-27.8,15.1,-12],"b":[-27.8,15.1,12],"sag":0.5}],"poles":[{"x":-27.8,"z":-12,"h":16.2},{"x":-27.8,"z":12,"h":16.2},{"x":11.0,"z":-14.0,"h":8.4,"lamp":true},{"x":-13.0,"z":14.0,"h":8.4,"lamp":true}],"trees":[{"x":13.0,"z":-12.5,"h":5.2},{"x":-13.0,"z":-12.5,"h":5.0},{"x":-13.5,"z":12.5,"h":5.3}],"roads":[{"x0":-45,"x1":45,"z0":-22,"z1":-13,"dir":"x"}],"sidewalks":[{"x0":15.5,"x1":16.5,"z0":-9,"z1":9},{"x0":-9,"x1":9,"z0":27,"z1":28},{"x0":-28.5,"x1":-27.5,"z0":-9,"z1":9},{"x0":-9,"x1":9,"z0":-28,"z1":-27}],"cones":[{"x":11.8,"z":4.2},{"x":11.8,"z":-4.2},{"x":-12.2,"z":4.6},{"x":-12.2,"z":-4.6}]}};
 const RAD = Math.PI / 180, DEG = 180 / Math.PI;
 const PIVOT_Y = DATA.pivotY, LIFT = DATA.basketLift;   // LIFT = 붐 끝단(boomTip) 기준 바스켓 중심 높이 — 실제 SKY320S처럼 바스켓 바닥이 붐 끝단 위에 올라탄다
 const BOOM_MIN = DATA.boomMin, BOOM_MAX = DATA.boomMax, ANG_MIN = DATA.angleMin, ANG_MAX = DATA.angleMax;
+const START_POSE = { theta: 180, alpha: 6, len: BOOM_MIN };   // v1.2: 실제 SKY320S처럼 후방(180°) 데크 위에 낮게 거치한 기본 시작 자세
 const SPEED_MUL = [0.45, 1.0, 1.65];   // v1.1 3단계 속도 배율 — 저속(미세 정밀) / 보통(기본) / 고속(빠른 이동)
 const SPEED_NAME = ['저속', '보통', '고속'];
 
@@ -628,6 +665,7 @@ const S = {
   theta: 0, alpha: 32, len: BOOM_MIN, basketRot: 0,
   tilt: 0, tiltVis: 0, autoLevel: true,
   outrig: 0, outrigOn: false,
+  safetyOff: false, usedBypass: false,   // v1.2: 안전장치(게임 전용 바이패스) · 미션 중 사용 여부(무사고 보너스 제외)
   stopped: false,
   load: 100, windKey: 'none', wind: DATA.winds.none,
   r: 0, h: 0, dir: 'rear', reachLim: 25.5, arcLim: 32, usage: 0, moment: 0, momentHold: 0, maxMoment: 0,
@@ -739,6 +777,7 @@ const AU = {
   ok(){ this.tone(660, 0.09, 'triangle', 0.14); this.tone(990, 0.14, 'triangle', 0.12, 0.09); },
   warn(){ this.tone(920, 0.09, 'square', 0.1); this.tone(920, 0.09, 'square', 0.1, 0.15); },
   alarm(){ this.tone(1180, 0.08, 'square', 0.13); },
+  buzzer(){ this.tone(196, 0.2, 'square', 0.17); this.tone(147, 0.28, 'square', 0.15, 0.21); },
   fanfare(){
     const ns = [523, 659, 784, 1047, 1319];
     for (let i = 0; i < ns.length; i++){ this.tone(ns[i], 0.26, 'triangle', 0.15, i * 0.11); this.tone(ns[i] / 2, 0.26, 'sine', 0.07, i * 0.11); }
@@ -1988,9 +2027,9 @@ function startMission(m){
   S.targetIdx = 0; S.work = 0; S.inZone = false; S.workHeld = false; S.tiltHold = 0;
   S.time = 0; S.maxMoment = 0; S.momentHold = 0; S.moment = 0; S.usage = 0; S.stopped = false;
   S.outrig = 0; S.outrigOn = false; S.tilt = 0; S.tiltVis = 0; S.autoLevel = true;
-  S.theta = m.start ? m.start.theta : 0;
-  S.alpha = m.start ? m.start.alpha : 32;
-  S.len = m.start ? m.start.len : BOOM_MIN;
+  S.safetyOff = false; S.usedBypass = false;   // v1.2: 미션 시작/재시작마다 안전장치 ON(보호)으로 초기화 — 저장값으로 OFF를 끌고 가지 않는다
+  const st0 = m.start || START_POSE;   // v1.2: 모든 미션·자유 작업장 기본 시작 = 후방 180° 낮은 거치 자세
+  S.theta = st0.theta; S.alpha = st0.alpha; S.len = st0.len;
   S.basketRot = 0;
   S.load = m.load; S.windKey = m.wind; S.wind = DATA.winds[m.wind] || DATA.winds.none;
   S.cam = 0; S.userAz = 0; S.userEl = 0; S.camDistMul = 1; S.fpvYaw = 0; S.fpvPitch = 0; S.shake = 0;
@@ -2012,6 +2051,7 @@ function startMission(m){
   $('hudTitle').textContent = m.title;
   $('hudProg').classList.toggle('hide', S.isFree);
   $('tgOut').classList.remove('on');
+  renderSafetyUI();
   $('tgLevel').classList.add('on');
   $('btnStop').classList.remove('on');
   $('btnTiltF').classList.remove('on'); $('btnTiltB').classList.remove('on');
@@ -2042,9 +2082,11 @@ function openSelect(){
   if (!S._bgFree){ S._bgFree = true; }
   S.mission = null; S.isFree = false; S.targets = []; S.targetIdx = 0; S.cam = 0; S.userAz = 0; S.userEl = 0; S.camDistMul = 1;
   S.targetIdx = 0; S.work = 0;
+  S.theta = START_POSE.theta; S.alpha = START_POSE.alpha; S.len = START_POSE.len; S.basketRot = 0;   // v1.2: 미션 선택 배경도 후방 거치 자세
   buildWorld(DATA.free);
   S.load = 100; S.windKey = 'none'; S.wind = DATA.winds.none;
   S.moment = 0; S.tiltVis = 0; S.stopped = false;
+  S.safetyOff = false; S.usedBypass = false; renderSafetyUI();
   applyTruck();
   updateCashUI();
 }
@@ -2052,6 +2094,7 @@ function openSelect(){
 function openTitle(){
   hideModals();
   S.paused = false;
+  S.safetyOff = false; S.usedBypass = false; renderSafetyUI();
   setScreen('title');
   updateCashUI();
 }
@@ -2104,7 +2147,7 @@ function openBrief(m){
 function finishMission(){
   S.paused = true; S.resultOpen = true;
   const m = S.mission, t = S.time;
-  const speed = t <= m.par, safe = S.maxMoment < 95;
+  const speed = t <= m.par, safe = S.maxMoment < 95 && !S.usedBypass;   // v1.2: 바이패스 사용 시 무사고 보너스 제외
   const bonus = Math.round(m.pay * ((speed ? 0.1 : 0) + (safe ? 0.1 : 0)));
   const total = m.pay + bonus;
   const stars = 1 + (speed ? 1 : 0) + (safe ? 1 : 0);
@@ -2123,7 +2166,8 @@ function finishMission(){
   $('resTime').textContent = Math.round(t * 10) / 10 + '초';
   const notes = [];
   notes.push(speed ? '⏱ 기준시간(' + m.par + '초) 안에 끝내 신속 보너스 +10%' : '⏱ 기준시간(' + m.par + '초) 초과 — 신속 보너스 없음');
-  notes.push(safe ? '🛡 최대 전복위험 ' + Math.round(S.maxMoment) + '% — 무사고 보너스 +10%' : '⚠ 최대 전복위험 ' + Math.round(S.maxMoment) + '% — 아슬아슬했어요');
+  notes.push(S.usedBypass ? '⚠ 바이패스 사용 — 무사고 보너스 제외 (최대 전복위험 ' + Math.round(S.maxMoment) + '%)'
+    : (safe ? '🛡 최대 전복위험 ' + Math.round(S.maxMoment) + '% — 무사고 보너스 +10%' : '⚠ 최대 전복위험 ' + Math.round(S.maxMoment) + '% — 아슬아슬했어요'));
   $('resNote').textContent = notes.join(' / ');
   const idx = DATA.missions.indexOf(m);
   const hasNext = idx >= 0 && idx < DATA.missions.length - 1;
@@ -2179,7 +2223,7 @@ function renderStickOpts(){
   });
   $('keyHelp').innerHTML = 'PC 키 · 왼스틱: <b>A</b> 인입 · <b>D</b> 인출 · <b>W</b> 바가지 좌 · <b>S</b> 바가지 우<br>' +
     '오른스틱: <b>←/J</b> 선회 좌 · <b>→/L</b> 선회 우 · <b>↑/I</b> 상승 · <b>↓/K</b> 하강<br>' +
-    '기타: <b>Q</b> 틸트 앞 · <b>E</b> 틸트 뒤 · <b>O</b> 아웃트리거 · <b>H</b> 경적 · <b>Space</b> 작업 · <b>C</b> 시점 · <b>1/2/3</b> 속도(저속/보통/고속)';
+    '기타: <b>Q</b> 틸트 앞 · <b>E</b> 틸트 뒤 · <b>O</b> 아웃트리거 · <b>B</b> 안전장치 ON/OFF · <b>H</b> 경적 · <b>Space</b> 작업 · <b>C</b> 시점 · <b>1/2/3</b> 속도(저속/보통/고속)';
   $('setSound').textContent = S.sound ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
 }
 function updateStickLabels(){
@@ -2229,6 +2273,33 @@ function setSpeed(i, silent){
     const mulTxt = SPEED_MUL[i].toFixed(2).replace(/(\.\d)0$/, '$1');
     say('⚡ 속도 ' + SPEED_NAME[i] + ' (' + mulTxt + '×)' + (i === 0 ? ' — 미세 정밀' : (i === 2 ? ' — 빠른 이동' : ' — 기본')), i === 2 ? 'warn' : (i === 0 ? 'ok' : ''), 1500, 1);
   }
+}
+
+/* ---------- v1.2: 안전장치 (AML/과부하·반경 리미터 바이패스 — 게임 전용, 실제 현장 절대 금지) ---------- */
+function renderSafetyUI(){
+  const b = $('btnSafety');
+  if (!b) return;
+  const off = !!S.safetyOff;
+  b.classList.toggle('off', off);
+  b.classList.toggle('on', !off);
+  b.setAttribute('aria-pressed', off ? 'false' : 'true');
+  $('safetyTxt').textContent = off ? '안전장치 OFF' : '안전장치 ON';
+  $('safetySub').textContent = off ? '반경·전복·인터록 해제 (전선 주의!)' : '반경·전복·인터록 보호';
+  b.title = off ? '안전장치 OFF — 반경·전복·인터록 해제 (전선 주의!) [B]' : '안전장치 ON — 반경·전복·인터록 보호 [B]';
+}
+function toggleSafety(){
+  if (S.screen !== 'play' || S.paused) return;
+  S.safetyOff = !S.safetyOff;
+  if (S.safetyOff){
+    S.usedBypass = true;
+    AU.unlock(); AU.buzzer();
+    say('⚠ 안전장치 OFF (게임용 · 실제 현장 절대 금지)', 'dang', 3200, 7);
+  } else {
+    AU.tick(780);
+    say('🟢 안전장치 ON — 반경·전복·인터록 보호 복구', 'ok', 1800, 6);
+  }
+  renderSafetyUI();
+  updateHud();
 }
 
 /* =====================================================================
@@ -2392,7 +2463,7 @@ function windNow(){
 function toggleOutrig(){
   if (S.screen !== 'play' || S.paused) return;
   if (S.stopped){ say('⛔ 비상정지 중 — 먼저 빨간 STOP 버튼을 다시 눌러 해제하세요', 'warn', 2000, 6); return; }
-  if (S.outrigOn && S.outrig > 0.5 && S.len > 8.6){
+  if (!S.safetyOff && S.outrigOn && S.outrig > 0.5 && S.len > 8.6){   // v1.2: 안전장치 OFF면 접기 인터록 해제
     say('붐을 4.76m까지 접은 뒤 아웃트리거를 올리세요', 'warn', 2400, 5); return;
   }
   S.outrigOn = !S.outrigOn;
@@ -2519,8 +2590,10 @@ function updatePlay(dt){
 
   // ---- 작업반경/높이 한계(자동 컷오프) ----
   let wrong = null;
-  if (S.r > reachLim + 0.015) wrong = { type: 'reach' };
-  else if (S.h > arcLim + 0.03) wrong = { type: 'arc' };
+  if (!S.safetyOff){   // v1.2: 안전장치 OFF면 작업반경·높이 리미터 해제 (물리 한계 BOOM_MIN~BOOM_MAX·앙각·지면 높이는 그대로 유지)
+    if (S.r > reachLim + 0.015) wrong = { type: 'reach' };
+    else if (S.h > arcLim + 0.03) wrong = { type: 'arc' };
+  }
   if (wrong){
     S.theta = prev.theta; S.alpha = prev.alpha; S.len = prev.len;
     applyTruck();
@@ -2539,14 +2612,18 @@ function updatePlay(dt){
     failMission('shock');
     return;
   } else if (hit){
-    S.theta = prev.theta; S.alpha = prev.alpha; S.len = prev.len;
-    applyTruck();
-    S.blockMsg = hit.name === '캐빈' ? '⚠ 캐빈 지붕에 걸립니다! 붐을 올리거나 돌아서세요'
-      : hit.name === '조경' ? '⚠ 조경에 걸립니다! 붐을 조금 높이거나 줄여서 넘기세요'
-      : '⚠ ' + hit.name + ' 외벽 충돌! 붐을 줄이거나 높여서 피하세요';
-    S.blockUntil = idleT + 1.5;
-    S.shake = 0.35; AU.clunk();
-    moving.swing = 0; moving.lift = 0; moving.ext = 0;
+    // v1.2: 이미 걸린 상태에서 '붐 상승'만 누르면 막지 않고 위로 빠져나오게 한다 (안내 "붐을 올리거나 돌아서세요"와 일치 · 후방 거치에서 전방으로 선회할 때 끼임 방지)
+    const lifting = moving.lift > 0 && moving.swing === 0 && moving.ext === 0;
+    if (!lifting){
+      S.theta = prev.theta; S.alpha = prev.alpha; S.len = prev.len;
+      applyTruck();
+      S.blockMsg = hit.name === '캐빈' ? '⚠ 캐빈 지붕에 걸립니다! 붐을 올리거나 돌아서세요'
+        : hit.name === '조경' ? '⚠ 조경에 걸립니다! 붐을 조금 높이거나 줄여서 넘기세요'
+        : '⚠ ' + hit.name + ' 외벽 충돌! 붐을 줄이거나 높여서 피하세요';
+      S.blockUntil = idleT + 1.5;
+      S.shake = 0.35; AU.clunk();
+      moving.swing = 0; moving.lift = 0; moving.ext = 0;
+    }
   }
 
   // ---- 바람/모멘트 ----
@@ -2568,7 +2645,10 @@ function updatePlay(dt){
   // 모멘트 100% 초과 1.5초 → 전복
   if (S.moment > 100){
     S.momentHold += dt;
-    if (S.momentHold > 1.5){ applyTruck(); failMission('tip'); return; }
+    if (S.momentHold > 1.5){
+      if (!S.safetyOff){ applyTruck(); failMission('tip'); return; }   // v1.2: 안전장치 OFF면 전복 자동 실패 차단(수치·게이지·앞바퀴 들림·경고음은 그대로)
+      S.momentHold = 1.5;
+    }
   } else {
     S.momentHold = Math.max(0, S.momentHold - dt * 2);
   }
@@ -2584,7 +2664,9 @@ function updatePlay(dt){
   let inZone = false;
   if (t){
     const dth = Math.abs(normDeg(S.theta - t.th));
-    inZone = S.outrig >= 0.99 && S.autoLevel && Math.abs(S.tilt) <= 10 && !S.stopped &&
+    // v1.2: 안전장치 OFF면 아웃트리거 전개·자동수평 조건도 통과(비상정지 S.stopped는 여전히 막음)
+    const stabOk = S.safetyOff ? true : (S.outrig >= 0.99 && S.autoLevel);
+    inZone = stabOk && Math.abs(S.tilt) <= 10 && !S.stopped &&
              Math.abs(S.r - t.r) <= t.tolR && Math.abs(S.h - t.y) <= t.tolH && dth <= t.tolA;
   }
   S.inZone = inZone;
@@ -2667,7 +2749,7 @@ function updateHud(){
   $('stL').innerHTML = S.len.toFixed(1) + '<i>m</i>';
   const mv = Math.round(S.moment);
   $('stM').textContent = mv + '%';
-  $('stLim').textContent = DIR_KO[dir] + ' 한계 ' + S.reachLim.toFixed(1) + 'm · ' + S.load + 'kg';
+  $('stLim').textContent = S.safetyOff ? ('안전장치 OFF · ' + S.load + 'kg') : (DIR_KO[dir] + ' 한계 ' + S.reachLim.toFixed(1) + 'm · ' + S.load + 'kg');
   $('mmFill').style.width = clamp(S.moment, 0, 118) + '%';
   const wrap = $('mmWrap');
   wrap.classList.toggle('warn', S.moment >= 75 && S.moment < 90);
@@ -2705,7 +2787,7 @@ function updateHud(){
 function tutorialHint(){
   if (S.isFree || !S.mission || S.mission.id !== 1) return null;
   if (S.outrig < 0.99) return '① 가운데 <b>아웃트리거</b> 토글을 눌러 X형 4발을 펼치세요';
-  if (Math.abs(normDeg(S.theta - 180)) > 14) return '② <b>오른쪽 스틱 ←→</b> 로 턴테이블을 후방(180°)까지 돌리세요';
+  if (Math.abs(normDeg(S.theta - 180)) > 14) return '② <b>오른쪽 스틱 ←→</b> 로 붐을 후방(180°) 작업 자세로 돌리세요';
   const t = S.targets[S.targetIdx];
   if (!t) return null;
   if (!S.inZone) return '③ <b>왼쪽 스틱 →</b> 인출 · <b>오른쪽 스틱 ↑</b> 상승으로 간판 앞에 맞추세요';
@@ -2724,6 +2806,7 @@ function applyBannerNow(){
   if (S.stopped) best = { text: '⛔ 비상정지 — 유압 잠금. 빨간 STOP 버튼을 다시 누르면 해제', cls: 'dang', prio: 9 };
   else if (S.moment >= 100) best = { text: '🚨 모멘트 100% 초과! 즉시 붐을 줄이거나 아웃트리거를 전개하세요', cls: 'dang', prio: 8 };
   else if (S.moment >= 90 && S.screen === 'play') best = { text: '⚠ 전복 위험 ' + Math.round(S.moment) + '% — 붐을 줄이거나 각도를 낮추세요', cls: 'warn', prio: 6 };
+  if (S.screen === 'play' && S.safetyOff && (!best || 5 >= best.prio)) best = { text: '⚠ 안전장치 OFF — 반경·전복·인터록 해제 (전선 주의!)', cls: 'warn', prio: 5 };
   if (S.limitMsg && idleT < S.limitUntil && (!best || 5 >= best.prio)) best = { text: S.limitMsg, cls: 'warn', prio: 5 };
   if (S.blockMsg && idleT < S.blockUntil && (!best || 5 >= best.prio)) best = { text: S.blockMsg, cls: 'warn', prio: 5 };
   if (S.outrig > 0 && S.outrig < 1 && (!best || 4 >= best.prio)) best = { text: '🦿 아웃트리거 ' + (S.outrigOn ? '전개' : '접는') + ' 중… 잠시만요', cls: '', prio: 4 };
@@ -2882,10 +2965,11 @@ function updateCashUI(){
    ===================================================================== */
 function updateIdle(dt){
   S.outrigOn = false; S.outrig = 1;
-  S.theta = 26 * Math.sin(idleT * 0.22);
-  S.alpha = 40 + 8 * Math.sin(idleT * 0.40);
-  S.len = 6.2 + 3.0 * (0.5 + 0.5 * Math.sin(idleT * 0.30));
-  S.basketRot = 14 * Math.sin(idleT * 0.5);
+  // v1.2: 타이틀 대기 자세 — 실제처럼 후방(180°) 데크 위 낮은 거치 자세로 살짝만 움직임
+  S.theta = 180 + 3 * Math.sin(idleT * 0.22);
+  S.alpha = 6 + 0.8 * Math.sin(idleT * 0.40);
+  S.len = BOOM_MIN + 0.2 * (0.5 + 0.5 * Math.sin(idleT * 0.30));
+  S.basketRot = 4 * Math.sin(idleT * 0.5);
   S.tilt = 0; S.tiltVis = 0; S.autoLevel = true;
   S.load = 100; S.moment = 0; S.sway = 0; S.swayY = 0; S.time = idleT;
   applyTruck();
@@ -2916,6 +3000,7 @@ function bindUI(){
   bindHold($('btnWork'), function(){ S.workHeld = true; }, function(){ S.workHeld = false; });
   $('btnCam').addEventListener('click', function(){ cycleCam(); });
   $('btnRadar').addEventListener('click', function(){ toggleRadar(); });
+  $('btnSafety').addEventListener('click', function(){ AU.unlock(); toggleSafety(); });
   $('btnMenu').addEventListener('click', function(){ AU.tick(600); openPause(); });
   // v1.1: 3단계 속도 스위치 (저속/보통/고속)
   const spdBtns = document.querySelectorAll('.spd');
@@ -2984,6 +3069,7 @@ function bindUI(){
     if ((e.code === 'KeyQ')) S.tiltHold = 1;
     if ((e.code === 'KeyE')) S.tiltHold = -1;
     if (e.code === 'KeyR') toggleRadar();
+    if (e.code === 'KeyB') toggleSafety();
     if (e.code === 'Digit1' || e.code === 'Numpad1') setSpeed(0);
     if (e.code === 'Digit2' || e.code === 'Numpad2') setSpeed(1);
     if (e.code === 'Digit3' || e.code === 'Numpad3') setSpeed(2);
@@ -3041,6 +3127,7 @@ function frame(now){
   bindUI();
   updateStickLabels();
   renderSpeedUI();
+  renderSafetyUI();
   $('btnTitleSound').textContent = S.sound ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
   updateCashUI();
   // 자유 월드 배경
@@ -3049,7 +3136,7 @@ function frame(now){
   setScreen('title');
   resize();
   refreshViewHeight();
-  window.__sky = { S: S, DATA: DATA, TRUCK: TRUCK, COLL: COLL, OUTRIGS: OUTRIGS, glInfo: GL_RENDER, startMission: startMission, applyTruck: applyTruck, AU: AU, scene: scene, camera: camera, renderer: renderer, THREE: THREE, stick: stick, keys: keys,
+  window.__sky = { S: S, DATA: DATA, TRUCK: TRUCK, COLL: COLL, OUTRIGS: OUTRIGS, glInfo: GL_RENDER, startMission: startMission, applyTruck: applyTruck, toggleSafety: toggleSafety, AU: AU, scene: scene, camera: camera, renderer: renderer, THREE: THREE, stick: stick, keys: keys,
     cam: function(){ return { cam: S.cam, camPos: camera.position.toArray(), fov: camera.fov }; },
     setStick: function(side, x, y){ stick[side].x = x; stick[side].y = y; },
     press: function(id, on){ if (id === 'tiltF') S.tiltHold = on ? 1 : 0; if (id === 'tiltB') S.tiltHold = on ? -1 : 0; if (id === 'work') S.workHeld = !!on; },
