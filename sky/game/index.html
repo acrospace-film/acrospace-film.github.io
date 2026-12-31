@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title>스카이차 인생 3D | 호룡 SKY320S-A32E0 시뮬레이터</title>
-<!-- sky320s 3D v2.1 (2027-01-01): 실사 PBR·환경맵·7단 붐 체인/시브·X-TYPE·바스켓 일반↔확장·로테이터·시점 6종 + 바스켓 실물 디테일(초록 퍼즐 매트·은색 보온재 범퍼·2구 콘센트·비상정지·안전 명판)·기둥 겹침 수정·캐빈 유리 반사 완화·인출 연동 리프 체인 -->
-<meta name="description" content="호룡 SKY320S 고소작업차 3D 시뮬레이션 v2.1 — 실사 PBR 트럭·X-TYPE 아웃트리거·7단 붐 체인/시브·바스켓 확장·360° 로테이터·작업반경도·노란 무선 조종기.">
+<!-- sky320s 3D v2.1.1 (2027-01-01): v2.1 + 핫픽스 — 접힌 붐(4.76~7.3m)에서 1단 붐 장식(전화번호·눈금·경고 밴드·호스)이 붐 뿌리 기준 좌표로 잘못 달려 붐 끝 밖 허공에 뜨던 버그 수정(섹션0 하위 base 그룹 -SEC_LEN/2 보정) -->
+<meta name="description" content="호룡 SKY320S 고소작업차 3D 시뮬레이션 v2.1.1 — 실사 PBR 트럭·X-TYPE 아웃트리거·7단 붐 체인/시브·바스켓 확장·360° 로테이터·작업반경도·노란 무선 조종기.">
 <meta name="theme-color" content="#F5C428">
 <link rel="canonical" href="https://acrospace-film.github.io/sky/game/">
 <meta property="og:type" content="website">
@@ -492,7 +492,7 @@ small{display:block}
   <section id="scrTitle">
     <div class="t-top">
       <span class="t-brand">률이아빠스카이차</span>
-      <span class="t-model">호룡 SKY320S-A32E0 · 32m · v2.1</span>
+      <span class="t-model">호룡 SKY320S-A32E0 · 32m · v2.1.1</span>
     </div>
     <div class="t-bottom">
       <h1>스카이차 인생 <em>3D</em></h1>
@@ -1406,7 +1406,9 @@ TEX.warnLabel = canvasTex(192, 256, (g, w, h) => {
 TEX.cautionLabel = canvasTex(256, 96, (g, w, h) => {
   g.fillStyle = '#ffd43b'; g.fillRect(0, 0, w, h);
   g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(4, 4, w - 8, h - 8);
-  g.fillStyle = '#111'; g.font = '900 40px Pretendard,"Noto Sans KR",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('주의 · CAUTION', w / 2, h / 2 + 2);
+  g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  fitFont(g, '주의 · CAUTION', w - 28, 900, 40, 'Pretendard,"Noto Sans KR",sans-serif');  // v2.1.1: 256px 폭에서 'CAUTION' 끝이 잘리던 것 방지
+  g.fillText('주의 · CAUTION', w / 2, h / 2 + 2);
 });
 TEX.boomScale = canvasTex(1024, 64, (g, w, h) => {
   g.clearRect(0, 0, w, h);
@@ -1484,6 +1486,9 @@ TEX.phoneWhite.name = 'phoneWhite';
 TEX.brandRateWhite.name = 'brandRate';
 TEX.basketTape.name = 'basketTape';
 TEX.puzzle.name = 'puzzle';
+TEX.boomScale.name = 'boomScale';      // v2.1.1: 붐 장식 겹침 검사용
+TEX.cautionLabel.name = 'cautionLabel';
+TEX.boomBadge.name = 'boomBadge';
 
 /* ---- 기존 월드가 쓰는 사인/글로우 ---- */
 function glowTex(color){
@@ -2200,34 +2205,49 @@ function buildTruck(){
 
     if (i === 0){
       // 기본(1단) 붐 전용 데칼·드럼·호스·눈금
+      // v2.1.1 핫픽스: 이 장식들의 x좌표는 '붐 뿌리(boomTilt 원점)에서 잰 거리'(0.1~4.4m)로 쓰여 있다.
+      // 그런데 섹션 그룹 원점은 튜브 중앙(붐 뿌리에서 +SEC_LEN/2 = +2.38m)이라, 그대로 grp에 달면
+      // 전화번호 5.10m·눈금 5.53m·끝단 밴드 6.8m처럼 붐(최소 4.76m) 밖 허공으로 밀려났다.
+      // → -SEC_LEN/2 만큼 당긴 하위 그룹(base)에 달아 '붐 뿌리 기준 거리'를 그대로 복원한다.
+      const base = new THREE.Group();
+      base.position.x = -SEC_LEN / 2;
+      grp.add(base);
       for (const sz of [1, -1]){
         const rot = sz > 0 ? 0 : Math.PI;
-        addDecal(grp, TEX.boomBadge, 0.92, 0.345, 0.55, 0.0, sz * (zSide + 0.004), rot, { emissiveIntensity: 0.06 });
-        addDecal(grp, TEX.phoneWhite, 1.45, 0.25, 2.72, 0.0, sz * (zSide + 0.004), rot);
-        addDecal(grp, TEX.brandRateWhite, 0.95, 0.165, 1.72, 0.02, sz * (zSide + 0.004), rot);
-        addDecal(grp, TEX.boomScale, 2.5, 0.155, 3.15, -0.115, sz * (zSide + 0.004), rot);
-        addSticker(grp, TEX.cautionLabel, 0.42, 0.15, 2.35, 0.145, sz * (zSide + 0.003), rot);
+        // v2.1.1: 붐 몸통(0~4.76m) 안에서 서로 겹치지 않게 두 줄로 정리(드럼·밴드 피해 s 1.06~3.99)
+        //  윗줄: 률이아빠스카이차(1.06~1.92) → 010-7733-0482(2.02~3.22) → SKY320S 배지(3.35~3.99)
+        //  아랫줄: 작업반경 눈금자(1.10~3.12) → 주의 라벨(3.25~3.59)
+        addDecal(base, TEX.brandRateWhite, 0.86, 0.151, 1.49, 0.065, sz * (zSide + 0.004), rot);
+        addDecal(base, TEX.phoneWhite, 1.20, 0.21, 2.62, 0.065, sz * (zSide + 0.004), rot);
+        addDecal(base, TEX.boomBadge, 0.64, 0.24, 3.67, 0.065, sz * (zSide + 0.004), rot, { emissiveIntensity: 0.06 });
+        addDecal(base, TEX.boomScale, 2.02, 0.126, 2.11, -0.135, sz * (zSide + 0.004), rot);
+        addSticker(base, TEX.cautionLabel, 0.34, 0.1275, 3.42, -0.135, sz * (zSide + 0.003), rot);
         // 큰 원형 텐션 풀리 커버 2개 (실사 사진의 은색 원판)
-        const drum1 = addCyl(grp, 0.20, 0.055, AM.steel, 0.42, -0.02, sz * (zSide + 0.032), 'z', 26);
-        const st1 = addSticker(grp, TEX.stickerRound, 0.20, 0.20, 0.42, -0.02, sz * (zSide + 0.062), rot); st1.geometry.dispose(); st1.geometry = new THREE.CircleGeometry(0.10, 20);
-        addCyl(grp, 0.045, 0.075, AM.darkSteel, 0.42, -0.02, sz * (zSide + 0.055), 'z', 12);
-        const drum2 = addCyl(grp, 0.165, 0.055, AM.steel, 0.82, -0.02, sz * (zSide + 0.032), 'z', 26);
-        const st2 = addSticker(grp, TEX.stickerRound, 0.16, 0.16, 0.82, -0.02, sz * (zSide + 0.062), rot); st2.geometry.dispose(); st2.geometry = new THREE.CircleGeometry(0.082, 20);
-        addCyl(grp, 0.04, 0.075, AM.darkSteel, 0.82, -0.02, sz * (zSide + 0.055), 'z', 12);
+        const drum1 = addCyl(base, 0.20, 0.055, AM.steel, 0.42, -0.02, sz * (zSide + 0.032), 'z', 26);
+        const st1 = addSticker(base, TEX.stickerRound, 0.20, 0.20, 0.42, -0.02, sz * (zSide + 0.062), rot); st1.geometry.dispose(); st1.geometry = new THREE.CircleGeometry(0.10, 20);
+        addCyl(base, 0.045, 0.075, AM.darkSteel, 0.42, -0.02, sz * (zSide + 0.055), 'z', 12);
+        const drum2 = addCyl(base, 0.165, 0.055, AM.steel, 0.82, -0.02, sz * (zSide + 0.032), 'z', 26);
+        const st2 = addSticker(base, TEX.stickerRound, 0.16, 0.16, 0.82, -0.02, sz * (zSide + 0.062), rot); st2.geometry.dispose(); st2.geometry = new THREE.CircleGeometry(0.082, 20);
+        addCyl(base, 0.04, 0.075, AM.darkSteel, 0.82, -0.02, sz * (zSide + 0.055), 'z', 12);
       }
       // 경고 줄무늬 밴드 (앞/뒤) + 주황 반사띠
       const hazBandMat = new THREE.MeshStandardMaterial({ map: tile(TEX.hazard, 2, 1), roughness: 0.5, metalness: 0.3 });
       for (const bx of [0.12, 4.42]){
         const hb = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.012, r + 0.012, 0.34, 8), hazBandMat);
         hb.geometry.rotateZ(-Math.PI / 2); hb.geometry.rotateX(Math.PI / 8);
-        hb.scale.set(1, 0.82, 1); hb.position.x = bx; grp.add(hb);
+        hb.scale.set(1, 0.82, 1); hb.position.x = bx; base.add(hb);
       }
-      for (const bx of [0.42, 4.18]) addCyl(grp, r + 0.005, 0.05, AM.boomTape, bx, 0, 0, 'x', 8).scale.set(1, 0.82, 1);
-      // 유압 호스 (붐 옆면을 따라)
-      tubeBetween(grp, AM.hose, 0.10, 0.14, zSide + 0.03, 1.8, 0.10, zSide + 0.035, 0.020, 8);
-      tubeBetween(grp, AM.hose, 0.10, 0.06, zSide + 0.03, 1.8, 0.05, zSide + 0.04, 0.017, 8);
-      tubeBetween(grp, AM.hose, 1.8, 0.10, zSide + 0.035, 3.9, 0.13, zSide + 0.03, 0.020, 8);
-      tubeBetween(grp, AM.hose, 1.8, 0.05, zSide + 0.04, 3.9, 0.02, zSide + 0.03, 0.017, 8);
+      for (const bx of [0.42, 4.18]) addCyl(base, r + 0.005, 0.05, AM.boomTape, bx, 0, 0, 'x', 8).scale.set(1, 0.82, 1);
+      // v2.1.1: 유압 호스 — 붐 옆면 데칼을 가로지르지 않도록 붐 상면(체인 바깥쪽 어깨)으로 올렸다(양쪽 대칭)
+      for (const sz of [1, -1]){
+        tubeBetween(base, AM.hose, 0.10, yTop + 0.020, sz * (zSide * 0.31), 1.8, yTop + 0.018, sz * (zSide * 0.315), 0.020, 8);
+        tubeBetween(base, AM.hose, 0.10, yTop + 0.010, sz * (zSide * 0.38), 1.8, yTop + 0.010, sz * (zSide * 0.385), 0.013, 8);
+        tubeBetween(base, AM.hose, 1.8, yTop + 0.018, sz * (zSide * 0.315), 3.9, yTop + 0.016, sz * (zSide * 0.32), 0.020, 8);
+        tubeBetween(base, AM.hose, 1.8, yTop + 0.010, sz * (zSide * 0.385), 3.9, yTop + 0.009, sz * (zSide * 0.38), 0.013, 8);
+        // 호스 끝 피팅(페룰) — 호스가 중간에 뚝 끊긴 듯 보이지 않게
+        addCyl(base, 0.027, 0.06, AM.darkSteel, 3.93, yTop + 0.016, sz * (zSide * 0.32), 'x', 10);
+        addCyl(base, 0.019, 0.05, AM.darkSteel, 3.92, yTop + 0.009, sz * (zSide * 0.38), 'x', 10);
+      }
     }
     if (i === 2){
       const anc = new THREE.Object3D(); anc.position.set(SEC_LEN / 2 - 0.22, yTop + 0.14, 0); grp.add(anc);
