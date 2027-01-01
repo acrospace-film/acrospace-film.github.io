@@ -241,6 +241,40 @@ section.block.alt{background:var(--paper)}
 .game-link:active{transform:translateY(0)}
 .game-link:focus-visible{outline:3px solid var(--blue-bright);outline-offset:2px}
 
+/* ---------- Equipment tabs (NSKY750 · 2027-01-01) ---------- */
+.eq-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.eq-tab{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:76px;margin:0;padding:14px 18px;border:1.5px solid var(--line);border-radius:18px;background:#fff;color:var(--blue-dark);text-align:left;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease,transform .1s ease}
+.eq-tab:hover{border-color:var(--blue-bright)}
+.eq-tab:active{transform:translateY(1px)}
+.eq-tab:focus-visible{outline:3px solid var(--blue-bright);outline-offset:2px}
+.eq-tab[aria-selected="true"]{border-color:var(--blue);background:linear-gradient(135deg,#0F2D59 0%,#0B58A2 100%);color:#fff;box-shadow:0 18px 34px -20px rgba(15,45,89,.7)}
+.eq-tab-name{font-size:clamp(18px,2.1vw,21px);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.eq-tab-spec{font-size:13px;font-weight:700;color:var(--slate);letter-spacing:-.01em;line-height:1.4}
+.eq-tab[aria-selected="true"] .eq-tab-spec{color:#CFE0F5}
+.eq-tab-tag{display:inline-flex;align-items:flex-start;gap:5px;max-width:100%;margin-top:7px;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.4;background:var(--blue-soft);color:var(--blue)}
+.eq-tab-tag::before{content:"";flex:none;width:6px;height:6px;margin-top:.44em;border-radius:50%;background:currentColor}
+.eq-tab-tag.ext{background:var(--gold-soft);color:#6B520F}
+.eq-tab[aria-selected="true"] .eq-tab-tag{background:var(--gold);color:var(--blue-dark)}
+.eq-tab[aria-selected="true"] .eq-tab-tag.ext{background:rgba(255,255,255,.16);color:#fff}
+.eq-panel[hidden]{display:none}
+
+/* ---------- External dispatch notice ---------- */
+.ext-note{display:flex;align-items:flex-start;gap:14px;margin:0 0 22px;padding:16px 20px;border:1.5px solid #E7C266;border-radius:18px;background:var(--gold-soft);color:#5A4612}
+.ext-note > i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid #F3DC9B;color:#8A6A12}
+.ext-note > i svg{width:20px;height:20px}
+.ext-note b{display:block;margin:0 0 2px;font-size:15.5px;font-weight:900;color:#3E3006;letter-spacing:-.015em;line-height:1.4}
+.ext-note p{margin:0;font-size:14px;font-weight:600;line-height:1.6}
+.ext-note p strong{font-weight:900;color:#3E3006}
+
+/* ---------- Official spec documents ---------- */
+.doc-figure{margin:16px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.doc-figure > a{display:block;position:relative}
+.doc-figure img{width:100%;height:auto}
+.doc-zoom{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(15,45,89,.86);color:#fff;font-size:12px;font-weight:800;line-height:1.3}
+.doc-zoom svg{width:13px;height:13px}
+.doc-figure figcaption{padding:11px 15px 12px;font-size:13px;font-weight:700;color:var(--blue-dark);line-height:1.45}
+.doc-figure figcaption small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+
 /* ---------- Gallery ---------- */
 .gallery{columns:3;column-gap:16px}
 .g-item{
@@ -405,6 +439,15 @@ section.block.alt{background:var(--paper)}
   .radius-table thead th{font-size:12.5px}
   .radius-table thead small{font-size:10.5px}
   .radius-table tbody th{font-size:13px}
+  .eq-tabs{gap:9px;margin-bottom:20px}
+  .eq-tab{padding:12px 13px;min-height:72px}
+  .eq-tab-name{font-size:17.5px}
+  .eq-tab-tag{font-size:11.5px;padding:3px 8px}
+  .ext-note{gap:11px;padding:14px 15px;margin-bottom:18px}
+  .ext-note > i{width:34px;height:34px}
+  .ext-note b{font-size:14.5px}
+  .ext-note p{font-size:13.5px}
+  .doc-figure figcaption{padding:10px 13px}
 }
 </style>
 </head>
@@ -509,9 +552,23 @@ section.block.alt{background:var(--paper)}
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="eyebrow">장비 제원</span>
-        <h2>호룡 SKY320S · 현대 마이티 3.5톤</h2>
-        <p>2024년형 고소작업차, 공식 제원 기준입니다.</p>
+        <h2>호룡 SKY320S · NSKY750 제원</h2>
+        <p>직접 보유한 <strong style="white-space:nowrap">호룡 SKY320S (3.5톤·32m)</strong>와, 대형 고소작업 <strong>외부 배차(협의)</strong> 안내용 <strong style="white-space:nowrap">호룡 NSKY750 (19.5톤·73m)</strong>의 공식 제원입니다.</p>
       </div>
+      <div class="eq-tabs reveal" role="tablist" aria-label="장비별 제원 보기">
+        <button class="eq-tab" type="button" role="tab" id="tab-sky320s" aria-selected="true" aria-controls="panel-sky320s">
+          <span class="eq-tab-name">SKY320S</span>
+          <span class="eq-tab-spec">3.5톤 · 32m</span>
+          <span class="eq-tab-tag">자사 보유 차량</span>
+        </button>
+        <button class="eq-tab" type="button" role="tab" id="tab-nsky750" aria-selected="false" aria-controls="panel-nsky750" tabindex="-1">
+          <span class="eq-tab-name">NSKY750</span>
+          <span class="eq-tab-spec">19.5톤 · 73m</span>
+          <span class="eq-tab-tag ext">외부 배차(협의)<br>자사 보유 차량 아님</span>
+        </button>
+      </div>
+
+      <div class="eq-panel" id="panel-sky320s" role="tabpanel" aria-labelledby="tab-sky320s">
       <div class="spec-wrap">
         <div class="reveal">
           <table class="spec-table">
@@ -566,6 +623,84 @@ section.block.alt{background:var(--paper)}
         </table>
         <p class="radius-note">* 아웃트리거 최대 전개 · 공식 작업반경도 기준. 실제 현장 지반·바람·장애물 여건에 따라 안전 범위 안에서 작업합니다.</p>
         <div class="radius-game"><a class="game-link" href="game/">🎮 SKY320S 3D 시뮬레이터 체험하기 →</a></div>
+      </div>
+      </div>
+
+      <div class="eq-panel" id="panel-nsky750" role="tabpanel" aria-labelledby="tab-nsky750" hidden>
+        <div class="ext-note reveal" role="note">
+          <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v4h1"/></svg></i>
+          <div>
+            <b>NSKY750 (19.5톤·73m)은 자사 보유 차량이 아닙니다</b>
+            <p><strong>대형 고소작업 외부 배차(협의)</strong> 안내용 제원입니다. 32m로 닿지 않는 대형 현장에 외부 장비 배차를 연결해 드리는 용도로, 배차 가능 여부와 비용은 현장 조건에 따라 협의됩니다.</p>
+          </div>
+        </div>
+        <div class="spec-wrap">
+          <div class="reveal">
+            <table class="spec-table">
+              <caption class="sr-only">호룡 NSKY750-Q7A0 장비 제원 (외부 배차 협의 안내용)</caption>
+              <tbody>
+                <tr><th scope="row">운영 구분</th><td><strong>외부 배차(협의)</strong> · 자사 보유 차량 아님</td></tr>
+                <tr><th scope="row">차량(섀시)</th><td>HD 19.5톤 (4축)<br><small>축간거리 1,990+4,090+1,350 = 7,430mm</small></td></tr>
+                <tr><th scope="row">고소작업차</th><td>호룡 <strong>NSKY750-Q7A0</strong></td></tr>
+                <tr><th scope="row">최대 작업높이</th><td><strong>73m</strong></td></tr>
+                <tr><th scope="row">최대 작업반경</th><td><strong>23m</strong> <small>(전방 22m / 측·후방 23m)</small></td></tr>
+                <tr><th scope="row">최대 작업하중</th><td>2인 또는 <strong>300kg</strong></td></tr>
+                <tr><th scope="row">붐</th><td>9단 8각 고장력 수입강판 · 1~3단 + 4~9단 동시인출 · 최대 인출 <strong>69,480mm</strong></td></tr>
+                <tr><th scope="row">아웃트리거</th><td><strong>X-A TYPE</strong> (앞·뒤) · 슬라이드 3단 · 인출 폭 앞 <strong>8,500mm</strong> / 뒤 <strong>8,460mm</strong><br>보조 아웃트리거 2발</td></tr>
+                <tr><th scope="row">턴테이블</th><td><strong>360°</strong> 연속회전</td></tr>
+                <tr><th scope="row">탑승함</th><td>일반 1,650×1,100×330mm<br>확장 <strong>3,130×1,100×1,020mm</strong><br>자동수평 · 좌우 350° 회전</td></tr>
+                <tr><th scope="row">조작장치</th><td>수동 밸브 레버식 · 무선 리모컨 · 상부조종석(수동레버+의자)</td></tr>
+                <tr><th scope="row">안전장치</th><td>전복방지 안전장치(AML SYSTEM) · 오버센터밸브 · 비상정지</td></tr>
+                <tr><th scope="row">편의장치</th><td>야간 써치작업등 · 원격 엔진시동 ON/OFF · 전자식 엔진 APM 콘트롤<br>대용량 오일쿨러 · 전기작업용 릴(기본)</td></tr>
+                <tr><th scope="row">차체 크기</th><td><strong>12,960 × 2,495 × 3,950mm</strong><br>총중량 33,680kg · 연료탱크 380L</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="spec-side">
+            <figure class="doc-figure reveal" style="margin:0">
+              <a href="img/nsky750-spec.webp" target="_blank" rel="noopener" aria-label="호룡 NSKY750 공식 제원표 원본 크게 보기 (새 창)">
+                <img src="img/nsky750-spec.webp" alt="호룡 NSKY750-Q7A0 공식 제원표 (외부 배차 협의 안내용)" width="972" height="1370" loading="lazy" decoding="async">
+                <span class="doc-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>원본 크게 보기</span>
+              </a>
+              <figcaption>호룡 NSKY750 공식 제원표<small>외부 배차(협의) 안내용 · ㈜호룡 자료</small></figcaption>
+            </figure>
+            <div class="spec-tip reveal">
+              <b>32m로 부족한 대형 현장은 배차 협의</b>
+              73m·19.5톤 대형 장비가 필요한 외벽·간판·설비 현장은 전화·문자로 문의해 주세요. 현장 조건을 확인한 뒤 외부 배차 가능 여부와 비용을 안내해 드립니다.
+            </div>
+          </div>
+        </div>
+        <div class="radius-block reveal">
+          <div class="radius-head">
+            <h3>붐 각도별 최대 작업반경</h3>
+            <span>정격 300kg · 아웃트리거 최대 전개 기준</span>
+          </div>
+          <table class="radius-table">
+            <caption class="sr-only">NSKY750-Q7A0 붐 각도별 최대 작업반경 (정격 300kg 또는 2인, 아웃트리거 최대 전개 기준)</caption>
+            <thead>
+              <tr>
+                <th scope="col">붐 각도</th>
+                <th scope="col">후방<small>(최대)</small></th>
+                <th scope="col">측방<small>(옆작업)</small></th>
+                <th scope="col">전방<small>(캐빈쪽)</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">68° 이하<small>0~68°</small></th><td>23m</td><td>23m</td><td>22m</td></tr>
+              <tr><th scope="row">70°</th><td>20m</td><td>20m</td><td>20m</td></tr>
+              <tr><th scope="row">75°</th><td>14m</td><td>14m</td><td>14m</td></tr>
+            </tbody>
+          </table>
+          <p class="radius-note">* 호룡 NSKY750-Q7A0 공식 작업반경도 기준 · 정격하중 300kg 또는 2인 · 아웃트리거 최대 전개 시. 외부 배차 차량의 실제 작업 범위는 장비 상태와 현장 지반·바람·장애물 여건에 따라 협의됩니다.</p>
+          <figure class="doc-figure reveal">
+            <a href="img/nsky750-radius.webp" target="_blank" rel="noopener" aria-label="호룡 NSKY750 공식 작업반경도 원본 크게 보기 (새 창)">
+              <img src="img/nsky750-radius.webp" alt="호룡 NSKY750-Q7A0 전방·측방·후방 작업반경도 (정격 300kg 또는 2인, 아웃트리거 최대 전개)" width="1000" height="692" loading="lazy" decoding="async">
+              <span class="doc-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>원본 크게 보기</span>
+            </a>
+            <figcaption>호룡 NSKY750 공식 작업반경도<small>전방 · 측방 · 후방 — 붐 각도별 작업반경 (정격 300kg)</small></figcaption>
+          </figure>
+          <div class="radius-game"><a class="game-link" href="game/">🎮 NSKY750 3D 시뮬레이터 체험하기 →</a></div>
+        </div>
       </div>
     </div>
   </section>
@@ -892,6 +1027,38 @@ section.block.alt{background:var(--paper)}
     if(Math.abs(dx) > 48) show(dx < 0 ? current + 1 : current - 1);
     touchX = null;
   }, {passive:true});
+
+  // equipment spec tabs (SKY320S / NSKY750)
+  var eqTabs = Array.prototype.slice.call(document.querySelectorAll('#spec .eq-tab'));
+  if(eqTabs.length){
+    var selectEq = function(tab, focus){
+      eqTabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if(!panel) return;
+        if(on){
+          panel.removeAttribute('hidden');
+          panel.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+      if(focus) tab.focus();
+    };
+    eqTabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ selectEq(t, false); });
+      t.addEventListener('keydown', function(e){
+        var next = -1;
+        if(e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % eqTabs.length;
+        else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + eqTabs.length) % eqTabs.length;
+        else if(e.key === 'Home') next = 0;
+        else if(e.key === 'End') next = eqTabs.length - 1;
+        if(next >= 0){ e.preventDefault(); selectEq(eqTabs[next], true); }
+      });
+    });
+  }
 
   // scroll reveal
   if('IntersectionObserver' in window){
