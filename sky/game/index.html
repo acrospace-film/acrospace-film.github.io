@@ -634,9 +634,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       <div class="fw-h">3D 화면을 켜지 못했어요</div>
       <div class="fw-p">이 기기의 앱 안 화면에서 3D(WebGL)를 시작하지 못했습니다. 아래 주소를 크롬 주소창에 붙여 넣어 열면 바로 3D로 돌아갑니다.</div>
       <div class="fw-url" id="failUrl">https://acrospace-film.github.io/sky/game/</div>
+      <div class="fw-p" style="font-weight:800;color:#14532D">주소를 <b>길게 눌러 복사</b>하거나 아래 <b>주소 열기</b>를 누르세요.</div>
       <div class="fw-row">
-        <button class="fw-btn" id="failCopy" type="button">주소 복사</button>
-        <a class="fw-btn go" id="failOpen" href="https://acrospace-film.github.io/sky/game/" target="_blank" rel="noopener">주소 열기</a>
+        <a class="fw-btn go" id="failOpen" href="https://acrospace-film.github.io/sky/game/" target="_blank" rel="noopener">주소 열기 (크롬)</a>
       </div>
       <div class="fw-ok">
         <div style="font-size:13.5px;font-weight:800;color:#0E7A37">앱에서도 여는 방법</div>
@@ -1059,24 +1059,6 @@ function show3DFailCard(err, tries){
   card.classList.remove('hide');
   const rb = document.getElementById('glRetry');
   if (rb && !rb.__bound){ rb.__bound = true; rb.addEventListener('click', function(){ try { location.reload(); } catch (e) { /* ignore */ } }); }
-  const cb = document.getElementById('failCopy');
-  if (cb && !cb.__bound){
-    cb.__bound = true;
-    cb.addEventListener('click', function(){
-      const url = 'https://acrospace-film.github.io/sky/game/';
-      const done = function(){ cb.textContent = '복사됨!'; setTimeout(function(){ cb.textContent = '주소 복사'; }, 1600); };
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, function(){ legacyCopy(url, done, cb); }); }
-        else legacyCopy(url, done, cb);
-      } catch (e) { legacyCopy(url, done, cb); }
-    });
-  }
-  function legacyCopy(text, ok, btn){
-    try {
-      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); ok();
-    } catch (e) { btn.textContent = '주소를 길게 눌러 복사'; }
-  }
 }
 
 
